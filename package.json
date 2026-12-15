@@ -1,0 +1,9 @@
+{
+  "name": "cansat50-presentacio",
+  "private": true,
+  "description": "Presentació del TR «És possible dissenyar un satèl·lit amb menys de 50 €?»",
+  "scripts": {
+    "serve": "npx --yes serve -l 5050 .",
+    "serve:py": "python3 -m http.server 5050"
+  }
+}

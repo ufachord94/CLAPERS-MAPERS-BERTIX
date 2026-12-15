@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CANSAT-50 · Es pot fer un satèl·lit amb menys de 50 €?</title>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<!-- Totes les xifres es llegeixen de data/dades.json (atribut data-v). Cap xifra escrita a mà. -->
+<div class="viewport"><div class="stage" id="stage">
+
+<!-- ===================== 01 · BRIEFING ===================== -->
+<section class="slide s01" data-n="1" data-phase="01 Briefing" data-clock="-600" data-time="40">
+  <img class="photo" src="assets/img/llauna.jpg" alt="El prototip CANSAT-50: un cilindre blanc imprès en PLA, amb finestres hexagonals i les lletres EMT gravades">
+  <svg class="orbit" viewBox="0 0 900 1080" aria-hidden="true">
+    <ellipse cx="455" cy="560" rx="380" ry="118" transform="rotate(-14 455 560)" pathLength="100"/>
+    <circle cx="798.7" cy="438.2" r="9"/>
+  </svg>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="left">
+    <p class="kicker">Treball de recerca · Defensa</p>
+    <h1 class="headline xl">Es pot fer un satèl·lit amb menys de <span data-v="pressupost_limit"></span>&nbsp;€?</h1>
+    <p class="sub">Aquesta llauna ho intenta.</p>
+    <div class="specs">
+      <div><b><span data-v="massa_prototip"></span> g</b><span>massa del prototip</span></div>
+      <div><b><span data-v="canSat_diametre"></span>×<span data-v="canSat_alcada"></span></b><span>mm, format CanSat</span></div>
+      <div><b>3</b><span>sensors i un ordinador de bord</span></div>
+    </div>
+    <div class="vote"><span>Qui creu que sí?</span><span class="hand mono" id="vote">— mans</span></div>
+  </div>
+  <p class="credits">Pau Clapera Ruiz · 2n Batxillerat A · EMT<br>Tutor: Pedro Muñoz</p>
+</section>
+
+<!-- ===================== 11 · TELEMETRIA ===================== -->
+<section class="slide dark s11" data-n="11" data-phase="04 Telemetria" data-clock="-180" data-time="80">
+  <div class="grid-bg"></div>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="console-head">
+    <h2 class="headline">En directe: el satèl·lit mesura aquesta sala dues vegades per segon</h2>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="tm-connect">Connectar satèl·lit</button>
+    <button class="btn" id="tm-replay">Reproduir gravació</button>
+    <span class="pendent" title="incoherencies.md #13: el codi de l'annex B s'atura si l'MPU6050 no respon">Pendent #13 · codi ESP32</span>
+    <span class="pendent simulat" id="tm-simulat" hidden>Gravació SIMULADA</span>
+    <div class="status" id="tm-status" data-state="idle"><i></i><span>Esperant senyal</span></div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="lab">Temperatura<small>BME280 · 0x76</small></div>
+      <div class="val" id="tm-temp">--,-<u>°C</u></div><canvas id="tm-c-temp"></canvas></div>
+    <div class="row"><div class="lab">Pressió<small>BME280 · 0x76</small></div>
+      <div class="val" id="tm-pres">----,-<u>hPa</u></div><canvas id="tm-c-pres"></canvas></div>
+    <div class="row"><div class="lab">Llum<small>BH1750 · 0x23</small></div>
+      <div class="val" id="tm-lux">---<u>lux</u></div><canvas id="tm-c-lux"></canvas></div>
+  </div>
+  <div class="bottom">
+    <div class="raw" id="tm-raw"><b>Última trama</b> · cap encara</div>
+    <div class="dead">MPU6050 · 0x68 · CREMAT · columnes amagades</div>
+  </div>
+  <footer class="foot"><span>USB sèrie · <span data-v="baud"></span> baud · una trama cada <span data-v="periode_mostra"></span> ms · eix: últims 60 s</span><span class="num"></span></footer>
+</section>
+
+<!-- ===================== 13 · SIMULACIÓ ===================== -->
+<section class="slide dark s13" data-n="13" data-phase="05 Simulació orbital" data-clock="-60" data-time="55">
+  <div class="grid-bg"></div>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="console-head">
+    <h2 class="headline">A <span data-v="altitud" data-d="1"></span>&nbsp;km faria <span data-v="voltes_dia"></span> voltes al dia a <span data-v="v_orbital_kms" data-d="2"></span>&nbsp;km/s</h2>
+  </div>
+  <div class="sim"><canvas id="orb-canvas" aria-label="Terra i òrbita dibuixades a escala"></canvas></div>
+  <div class="panel">
+    <div class="alt"><span>Altitud</span><b id="orb-h">0<u>km</u></b></div>
+    <div class="slider">
+      <input type="range" id="orb-range" min="0" max="1000" step="1" aria-label="Altitud de l'òrbita, escala logarítmica de 200 a 36.000 km">
+      <div class="ticks" id="orb-ticks"></div>
+    </div>
+    <div class="kvs">
+      <div class="kv"><span>Velocitat orbital</span><b id="orb-v">-</b></div>
+      <div class="kv"><span>Període</span><b id="orb-T">-</b></div>
+      <div class="kv"><span>Voltes al dia</span><b id="orb-n">-</b></div>
+      <div class="kv"><span>Finestra màx. (&gt;10°)</span><b id="orb-w">-</b></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="orb-mission">Missió del TR</button>
+      <span class="mono" style="font-size:20px;color:var(--c-ink-2)">↑ ↓ ajusten l'altitud</span>
+    </div>
+    <p class="note">Fórmules i mètode del TR (sense rotació terrestre) · *ISS: dada externa</p>
+  </div>
+  <footer class="foot"><span>G = <span data-v="G" data-f="sci"></span> · M = <span data-v="M_terra" data-f="sci"></span> kg · R = <span data-v="R_terra"></span> km</span><span class="num"></span></footer>
+</section>
+
+</div></div>
+<script src="data/dades.js"></script>
+<script src="data/telemetria_SIMULAT.js"></script>
+<script src="js/core.js"></script>
+<script src="js/telemetry.js"></script>
+<script src="js/orbit.js"></script>
+</body>
+</html>

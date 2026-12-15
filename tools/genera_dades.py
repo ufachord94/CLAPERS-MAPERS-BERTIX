@@ -120,3 +120,6 @@ json.dump(dict(font="TR Pau Clapera, 'És possible dissenyar un satèl·lit amb 
   nota="pagina_TR = número de pàgina impresa = pàgina del PDF. estat: verificat | recalculat | estimacio_TR | suposit | extern | PENDENT. Recalculs: tools/recalcul.py",
   dades=d),open("data/dades.json","w"),ensure_ascii=False,indent=1)
 print(len(d),"entrades;",sum(x['estat']==P for x in d),"PENDENT")
+# Còpia JS perquè la presentació funcioni també oberta amb doble clic (file://)
+doc=json.load(open("data/dades.json"))
+open("data/dades.js","w").write("/* Generat per tools/genera_dades.py · no editar */\nwindow.DADES="+json.dumps(doc,ensure_ascii=False)+";\n")
