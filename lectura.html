@@ -48,9 +48,9 @@
   <div class="head"><h2 class="headline">Des de <span data-v="cubesat_any_text"></span>, els CubeSats porten l'espai de les agències a les universitats</h2></div>
   <div class="timeline">
     <div class="tl-axis"></div>
-    <div class="tl-item frag"><b class="mono" data-v="cubesat_any_text"></b><p>Cal Poly (Jordi Puig-Suari) i Stanford (Bob Twiggs) creen l'estàndard</p></div>
-    <div class="tl-item frag"><b class="mono">1U</b><p>Un cub de <span data-v="cubesat_costat"></span> cm d'aresta i <span data-v="cubesat_massa_max" data-d="2"></span>&nbsp;kg com a màxim</p></div>
-    <div class="tl-item frag"><b class="mono">nU</b><p>Les unitats s'apilen sense canviar el sistema de llançament</p></div>
+    <div class="tl-item frag"><b class="mono" data-v="cubesat_any_text"></b><p>Cal Poly i Stanford creen l'estàndard</p></div>
+    <div class="tl-item frag"><b class="mono">1U</b><p>Cub de <span data-v="cubesat_costat"></span>&nbsp;cm · ≤&nbsp;<span data-v="cubesat_massa_max" data-d="2"></span>&nbsp;kg</p></div>
+    <div class="tl-item frag"><b class="mono">nU</b><p>Les unitats s'apilen</p></div>
   </div>
   <div class="units frag" aria-label="Formats CubeSat a escala: 1U, 2U, 3U i 6U">
     <div class="u" style="--h:1"><i></i><span>1U</span></div>
@@ -68,8 +68,8 @@
 <section class="slide s03" data-n="3" data-phase="01 Briefing" data-clock="-540" data-time="25" data-source="Font: TR, introducció (p. 5) · foto: NASA, horitzó terrestre des de l'ISS (iss040e080833)">
   <div class="head"><h2 class="headline">La meva hipòtesi: podré construir el prototip, però no un que sobrevisqui a l'espai</h2></div>
   <div class="checks">
-    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Prototip funcional</b><p>Mesura i transmet dades a terra</p></div></div>
-    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Apte per a l'espai</b><p>Sobreviu al llançament, al buit i a la radiació</p></div></div>
+    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Prototip funcional</b><p>Mesura i transmet</p></div></div>
+    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Apte per a l'espai</b><p>Sobreviu a l'espai</p></div></div>
   </div>
   <figure class="bleed bleed-bottom kb"><img src="assets/nasa/iss040e080833.jpg" alt="L'horitzó de la Terra amb el Sol, fotografiat des de l'Estació Espacial Internacional"></figure>
   <p class="verdict-later mono">Veredicte a la pantalla 18 →</p>
@@ -96,7 +96,7 @@
   <ol class="legend-direct">
     <li class="frag" data-for="t1"><b>Lenta</b> cau a prop</li>
     <li class="frag" data-for="t2"><b>Més ràpida</b> cau més lluny</li>
-    <li class="frag accent-li" data-for="t3"><b>≈ <span data-v="v_leo_aprox" data-d="1"></span>&nbsp;km/s</b> cau tan de pressa com la Terra es corba: òrbita</li>
+    <li class="frag accent-li" data-for="t3"><b>≈ <span data-v="v_leo_aprox" data-d="1"></span>&nbsp;km/s</b> òrbita: cau tan de pressa com es corba la Terra</li>
     <li class="frag" data-for="t4"><b>Massa ràpida</b> s'escapa</li>
   </ol>
 </section></div></div>
@@ -111,7 +111,7 @@
     <div class="eq frag"><span class="eq-lab">La massa del satèl·lit s'anul·la</span><div class="tex" data-tex="G\,\frac{M\,\cancel{m}}{r^{\cancel{2}}} \;=\; \cancel{m}\,\frac{v^{2}}{\cancel{r}}"></div></div>
     <div class="eq frag result"><span class="eq-lab">Velocitat orbital</span><div class="tex" data-tex="v=\sqrt{\dfrac{G\,M}{r}}"></div></div>
   </div>
-  <div class="aside frag"><figure><img src="assets/nasa/iss075e0155884.jpg" alt="L'Estació Espacial Internacional en òrbita amb l'horitzó terrestre al fons"><figcaption>L'ISS fa la volta a la Terra a uns <span data-v="ref_iss"></span>&nbsp;km · NASA</figcaption></figure><p>Una llauna de <span data-v="massa_prototip"></span>&nbsp;g i l'Estació Espacial, a la mateixa altura, anirien exactament igual de ràpid.</p></div>
+  <div class="aside frag"><figure><img src="assets/nasa/iss075e0155884.jpg" alt="L'Estació Espacial Internacional en òrbita amb l'horitzó terrestre al fons"><figcaption>L'ISS fa la volta a la Terra a uns <span data-v="ref_iss"></span>&nbsp;km · NASA</figcaption></figure><p>Una llauna i l'ISS, a la mateixa altura, van igual de ràpid.</p></div>
 </section></div></div>
   <p class="prose"><span class="pnum">05</span>La gravetat és justament la força centrípeta que corba la trajectòria. Si les igualo, la massa del satèl·lit surt a les dues bandes i s&#x27;anul·la. Queda v igual a l&#x27;arrel de GM partit per r: només depèn de l&#x27;altura. La meva llauna i un satèl·lit d&#x27;una tona, a la mateixa altura, van igual de ràpid.</p>
 </article>
@@ -143,11 +143,11 @@
       <rect x="110" y="430" width="140" height="44" rx="8" class="mod ko"/><text x="180" y="458" class="mod-t ko">EPS</text>
     </svg>
     <ul class="subs">
-      <li class="ok frag"><i>✓</i><div><b>Estructura</b><span>Xassís de PLA de <span data-v="massa_xassis" data-d="2"></span>&nbsp;g</span></div></li>
-      <li class="ok frag"><i>✓</i><div><b>Ordinador de bord (OBC)</b><span>ESP32-WROOM-32</span></div></li>
-      <li class="ok frag"><i>✓</i><div><b>Càrrega útil</b><span>BME280 · MPU6050 · BH1750</span></div></li>
-      <li class="ko frag"><i>✗</i><div><b>Energia (EPS)</b><span>No en té: s'alimenta pel cable USB</span></div></li>
-      <li class="ko frag"><i>✗</i><div><b>Comunicacions (TT&amp;C)</b><span>No en té: les dades viatgen pel cable</span></div></li>
+      <li class="ok frag"><i>✓</i><div><b>Estructura</b></div></li>
+      <li class="ok frag"><i>✓</i><div><b>Ordinador de bord</b></div></li>
+      <li class="ok frag"><i>✓</i><div><b>Càrrega útil · sensors</b></div></li>
+      <li class="ko frag"><i>✗</i><div><b>Energia</b></div></li>
+      <li class="ko frag"><i>✗</i><div><b>Ràdio</b></div></li>
     </ul>
   </div>
 </section></div></div>
@@ -201,7 +201,7 @@
     <g class="dev dead" transform="translate(930 0)"><path d="M90 270 V96 M130 420 V96" class="drop"/><rect x="0" y="0" width="220" height="96" rx="10" class="sens"/><text x="110" y="42" class="sens-t">MPU6050</text><text x="110" y="76" class="sens-a"><tspan data-v="addr_mpu6050"></tspan> · cremat</text></g>
     <g class="dev" transform="translate(1300 0)"><path d="M90 270 V96 M130 420 V96" class="drop"/><rect x="0" y="0" width="220" height="96" rx="10" class="sens"/><text x="110" y="42" class="sens-t">BH1750</text><text x="110" y="76" class="sens-a" data-v="addr_bh1750"></text></g>
     <g id="s10-packets"></g>
-    <text x="330" y="560" class="foot-t">Cada sensor té una adreça fixa de fàbrica: l'ESP32 els crida per nom, un darrere l'altre, cada <tspan data-v="periode_mostra"></tspan> ms</text>
+    <text x="330" y="560" class="foot-t">Un per un, cada <tspan data-v="periode_mostra"></tspan> ms</text>
   </svg>
 </section></div></div>
   <p class="prose"><span class="pnum">10</span>El cervell és un ESP32, que parla amb els tres sensors per un bus I2C. Només dos cables de dades per a tots: cada sensor té la seva adreça, com un número de porta. L&#x27;ESP32 els pregunta un per un, cada mig segon. Un d&#x27;ells, l&#x27;MPU6050, ja no respon: ara veureu per què.</p>
@@ -246,7 +246,7 @@
     <div class="res"><p class="res-t">Pressió · BME280</p><svg id="s12-p" viewBox="0 0 520 470"></svg></div>
     <div class="res"><p class="res-t">Llum · BH1750</p><svg id="s12-l" viewBox="0 0 520 470"></svg></div>
   </div>
-  <div class="imu-dead"><b>✗ MPU6050 (acceleròmetre i giroscopi)</b><span>Es va fondre un component mentre el soldava: sense dades. El codi ja el llegeix; caldria substituir-lo.</span></div>
+  <div class="imu-dead"><b>✗ MPU6050</b><span>Es va cremar en soldar-lo: sense dades.</span></div>
 </section></div></div>
   <p class="prose"><span class="pnum">12</span>A casa vaig provar el sensor ambiental a la terrassa, al menjador i al lavabo amb la dutxa. El de llum distingeix 750, 45 i 5 lux. Sóc honest amb una dada: els 1.130 hPa bufant superen el límit del sensor, i cal repetir la prova. I l&#x27;MPU6050 es va cremar en soldar-lo.</p>
 </article>
@@ -275,7 +275,6 @@
       <button class="btn primary" id="orb-mission">Missió del TR</button>
       <span class="mono" style="font-size:20px;color:var(--c-ink-2)">↑ ↓ ajusten l'altitud</span>
     </div>
-    <p class="note">Fórmules i mètode del TR (sense rotació terrestre) · *ISS: dada externa</p>
   </div>
   <footer class="foot"><span>G = <span data-v="G" data-f="sci"></span> · M = <span data-v="M_terra" data-f="sci"></span>&nbsp;kg · R = <span data-v="R_terra"></span>&nbsp;km</span><span class="num"></span></footer>
 </section></div></div>
@@ -310,7 +309,7 @@
     <div class="tex" data-tex="\frac{m_0}{m_f}=e^{\,\Delta v/(I_{sp}\,g_0)}\approx {{ratio_masses}}"></div>
   </div>
   <div class="stack" id="s15-stack" aria-label="Blocs de combustible i un bloc que arriba a l'òrbita"></div>
-  <div class="stack-lab"><p><b class="accent mono" data-v="blocs_combustible"></b> blocs de combustible</p><p><b class="mono">1</b> arriba a l'òrbita (tancs, motor i satèl·lit)</p></div>
+  <div class="stack-lab"><p>De cada <b class="mono" data-v="blocs_total"></b>&nbsp;kg, <b class="accent mono">1</b> arriba a l'òrbita</p></div>
   <div class="mass-cmp" id="s15-cmp"></div>
 </section></div></div>
   <p class="prose"><span class="pnum">15</span>Per pujar-lo cal un canvi de velocitat d&#x27;uns 9,8 km per segon. Segons Tsiolkovski, de cada 24 kg a la rampa, només un arriba a l&#x27;òrbita. Per als meus 103 grams, com a mínim 2,37 kg de combustible. I és una cota baixa: no compta els tancs ni les etapes.</p>
@@ -331,13 +330,13 @@
   <div class="head"><h2 class="headline">Li falten energia, ràdio, blindatge i un material que aguanti més de <span data-v="pla_estovament"></span>&nbsp;°C</h2></div>
   <img class="can17" src="assets/img/llauna.jpg" alt="El prototip">
   <svg class="callouts" viewBox="0 0 1920 1080" aria-hidden="true">
-    <path d="M560 380 L760 300 H900"/><path d="M600 560 L760 520 H900"/><path d="M560 720 L760 740 H900"/><path d="M520 880 L760 960 H900"/>
+    <path d="M560 420 L760 388 H900"/><path d="M600 580 L760 564 H900"/><path d="M560 740 L760 740 H900"/><path d="M520 900 L760 916 H900"/>
   </svg>
   <ol class="missing">
-    <li class="frag has-ref"><div><b>Energia</b><span>Panells solars i bateries per als eclipsis. Ara: cable USB.</span></div><figure class="ref"><img src="assets/nasa/PIA22458.jpg" alt="El CubeSat TEMPEST-D amb els panells solars desplegats, en un laboratori"><figcaption>CubeSat TEMPEST-D · NASA/JPL</figcaption></figure></li>
-    <li class="frag"><b>Ràdio</b><span>Antena per parlar a més de <span data-v="distancia_TR"></span>&nbsp;km. Ara: cable USB.</span></li>
-    <li class="frag"><b>Blindatge</b><span>Electrònica protegida contra la radiació.</span></li>
-    <li class="frag"><b>Material</b><span>El PLA s'estova a <span data-v="pla_estovament"></span>&nbsp;°C; a l'espai cal metall certificat.</span></li>
+    <li class="frag has-ref"><div><b>Energia</b><span>Panells i bateries</span></div><figure class="ref"><img src="assets/nasa/PIA22458.jpg" alt="El CubeSat TEMPEST-D amb els panells solars desplegats, en un laboratori"><figcaption>CubeSat TEMPEST-D · NASA/JPL</figcaption></figure></li>
+    <li class="frag"><b>Ràdio</b><span>Antena de llarg abast</span></li>
+    <li class="frag"><b>Blindatge</b><span>Contra la radiació</span></li>
+    <li class="frag"><b>Material</b><span>Metall, no PLA</span></li>
   </ol>
 </section></div></div>
   <p class="prose"><span class="pnum">17</span>Per anar a l&#x27;espai de veritat, li falten quatre coses. Energia: panells i bateries. Ràdio: antena per parlar a més de 2.700 km. Blindatge contra la radiació. I un material que no s&#x27;estovi a 45 graus, com fa el PLA.</p>
@@ -352,7 +351,7 @@
     <div class="check no"><span class="box" aria-hidden="true">✗</span><div><b>Apte per a l'espai</b><p>Sense energia, ràdio ni blindatge</p></div></div>
   </div>
   <p class="hyp-verdict"><b>Hipòtesi confirmada</b> · prototip sí, espai no</p>
-  <blockquote class="message frag">Amb <span data-v="cost_total" data-d="2"></span>&nbsp;€ no es pot posar un satèl·lit a l'espai, però sí construir-ne un que pensa, mesura i transmet com un de veritat, i calcular exactament què li faria falta per arribar-hi.</blockquote>
+  <blockquote class="message frag">Amb <span data-v="cost_total" data-d="2"></span>&nbsp;€ no s'arriba a l'espai, però sí a un satèl·lit que pensa, mesura i transmet com un de veritat.</blockquote>
   <p class="vote-result frag" id="vote-result"></p>
 </section></div></div>
   <p class="prose"><span class="pnum">18</span>La resposta és no: amb 50 euros no es pot anar a l&#x27;espai. La hipòtesi es confirma: prototip sí, espai no. Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular què li faltaria. Al principi, alguns de vosaltres pensàveu que sí. Ara ja sabeu per què no.</p>

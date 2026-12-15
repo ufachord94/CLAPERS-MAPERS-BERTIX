@@ -19,6 +19,7 @@ kx = re.sub(r',url\(fonts/[^)]+\.(woff|ttf)\) format\("[a-z]+"\)', '', kx)
 h = re.sub(r'<link rel="preload"[^>]*>\n?', '', h)
 h = h.replace('<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">', f'<style>{kx}</style>')
 sp = re.sub(r'url\(\.\./(assets/img/[^)]+)\)', lambda m: f'url({b64(m.group(1), "image/jpeg")})', rd('css/space.css'))
+sp = re.sub(r'url\(\.\./(assets/fonts/[^)]+)\)', lambda m: f'url({b64(m.group(1), "font/woff2")})', sp)  # sora
 h = h.replace('<link rel="stylesheet" href="css/deck.css">', f'<style>{css}</style>')
 h = h.replace('<link rel="stylesheet" href="css/space.css">', f'<style>{sp}</style>')
 cache = {}

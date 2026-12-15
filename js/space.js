@@ -9,6 +9,19 @@
   const stage = document.getElementById('stage');
   const live = MODE === 'deck' && !reduce;
 
+  // ---------------- Titulars paraula a paraula (els <span data-v> queden sencers) ----------------
+  if (!reduce && MODE === 'deck') document.querySelectorAll('.slide .headline').forEach(h => {
+    let i = 0;
+    [...h.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/([ \t\n\r]+)/).forEach(t => { if (!t) return; if (/^[ \t\n\r]+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t; frag.appendChild(w); });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') { n.classList.add('w'); n.style.setProperty('--i', i++); }
+    });
+  });
+
   // ---------------- Cel d'estrelles (paral·laxi en canviar de pantalla) ----------------
   const sky = document.getElementById('starfield');
   let skyTarget = 0, skyX = 0;

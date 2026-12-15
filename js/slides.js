@@ -48,7 +48,7 @@
       el('circle', { cx: r * k, cy: y, r: 11, fill: c }, strip);
       el('text', { x: r * k + (a === 'start' ? 18 : -18), y: y - 26, 'text-anchor': a, fill: c === ACC ? ACC_T : INK, 'font-size': 24, 'font-family': 'JetBrains Mono' }, strip, t);
     });
-    el('text', { x: W / 2, y: y + 50, 'text-anchor': 'middle', fill: INK2, 'font-size': 22, 'font-family': 'Space Grotesk' }, strip, 'Altituds dibuixades a escala, des del centre de la Terra');
+    el('text', { x: W / 2, y: y + 50, 'text-anchor': 'middle', fill: INK2, 'font-size': 22, 'font-family': 'Sora' }, strip, 'Altituds dibuixades a escala, des del centre de la Terra');
   }
 
   // ================= 09 · Barra de massa del filament =================
@@ -88,7 +88,7 @@
     el('text', { x: 0, y: y0 + 24, fill: INK2, 'font-size': 22, 'font-family': 'JetBrains Mono' }, svg, title);
     rows.forEach((r, i) => {
       const y = y0 + 50 + i * 58;
-      el('text', { x: 0, y: y + 30, fill: INK, 'font-size': 24, 'font-family': 'Space Grotesk' }, svg, r.label);
+      el('text', { x: 0, y: y + 30, fill: INK, 'font-size': 24, 'font-family': 'Sora' }, svg, r.label);
       el('rect', { x: x0, y: y + 6, width: Math.max(2, r.v / max * w), height: 34, fill: r.pend ? 'url(#hatch)' : BAR, rx: 3 }, svg);
       const t = el('text', { x: x0 + r.v / max * w + 12, y: y + 31, fill: INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, svg, fmt(r.v, d) + unit);
       if (r.pend) { t.setAttribute('fill', PEND); el('text', { x: x0 + r.v / max * w + 12, y: y + 56, fill: PEND, 'font-size': 17, 'font-family': 'JetBrains Mono', 'font-weight': 700 }, svg, r.pend); }
@@ -118,14 +118,14 @@
     pts.forEach(p => {
       el('circle', { cx: x, cy: yS(p.v), r: 12, fill: p.pend ? 'url(#hatch)' : BAR, stroke: p.pend ? PEND : 'none', 'stroke-width': 2 }, pr);
       el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? PEND : INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
-      el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Space Grotesk' }, pr, p.t + (p.pend ? ' · PENDENT #2' : ''));
+      el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Sora' }, pr, p.t + (p.pend ? ' · PENDENT #2' : ''));
     });
   }
   const lx = $('#s12-l');
   if (lx) {
     defs(lx);
     hbars(lx, 'Il·luminació (lux)', [{ label: 'Llanterna màx.', v: val('lux_max') }, { label: 'Llanterna mín.', v: val('lux_min') }, { label: 'Llums apagats', v: val('lux_fosc') }], 1000, ' lux', 0, 0, 210);
-    el('text', { x: 0, y: 300, fill: INK2, 'font-size': 20, 'font-family': 'Space Grotesk' }, lx, 'Distingeix molta llum, poca llum i foscor.');
+    el('text', { x: 0, y: 300, fill: INK2, 'font-size': 20, 'font-family': 'Sora' }, lx, 'Distingeix molta llum, poca llum i foscor.');
   }
 
   // ================= 14 · Triangle de la finestra =================
@@ -147,9 +147,9 @@
     el('path', { d: `M${ax1} ${ay1} A70 70 0 0 1 ${ax2} ${ay2}`, fill: 'none', stroke: ACC, 'stroke-width': 2 }, w);
     el('text', { x: cx + 70, y: cy - 150, fill: ACC, 'font-size': 24, 'font-family': 'JetBrains Mono' }, w, `α = ${fmt(val('alpha_horitzo'), 2)}°`);
     el('circle', { cx: sx, cy: sy, r: 10, fill: '#E8E6E1' }, w);
-    el('text', { x: sx - 16, y: sy + 40, 'text-anchor': 'end', fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Space Grotesk' }, w, 'Estació a Catalunya');
+    el('text', { x: sx - 16, y: sy + 40, 'text-anchor': 'end', fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Sora' }, w, 'Estació a Catalunya');
     el('circle', { cx: hx, cy: hy, r: 10, fill: ACC }, w);
-    el('text', { x: hx + 16, y: hy - 16, fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Space Grotesk' }, w, 'satèl·lit a l\'horitzó');
+    el('text', { x: hx + 16, y: hy - 16, fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Sora' }, w, 'satèl·lit a l\'horitzó');
     el('text', { x: cx - 16, y: cy - 12, 'text-anchor': 'end', fill: '#A6AEBB', 'font-size': 20, 'font-family': 'JetBrains Mono' }, w, 'centre de la Terra');
     el('text', { x: cx, y: cy - rp - 22, 'text-anchor': 'middle', fill: ACC, 'font-size': 22, 'font-family': 'JetBrains Mono' }, w, 'arc visible: 2α');
     $('#s14-w0').textContent = dur(val('finestra_0'));

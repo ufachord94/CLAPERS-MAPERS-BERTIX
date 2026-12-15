@@ -1,8 +1,13 @@
+@font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:block}
+@font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-600-normal.woff2) format("woff2");font-weight:500 600;font-display:block}
+@font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
 /* ====================================================================
    CANSAT-50 · Tema espacial (capa sobre deck.css)
    Fons d'estrelles, fotos de la NASA a sang, Terra 3D, entrades amb moviment.
    ==================================================================== */
 :root{
+  --sans:"Sora",system-ui,sans-serif;
   --space:#05070D;
   --paper:#0A0F1A;            /* superfícies (abans paper) */
   --ink:#EEECE6; --ink-2:#A9B1C0; --rule:rgba(238,236,230,.16);
@@ -182,3 +187,84 @@ html[data-mode=print] .s01 .globe canvas{display:none}
 /* versió per llegir */
 .read-frame{background:var(--space) url(../assets/img/estrelles.jpg) center/cover}
 html[data-mode=lectura],html[data-mode=lectura] body{background:var(--space)}
+
+/* ====================================================================
+   Tipografia Sora · més gran, menys text
+   ==================================================================== */
+body{font-weight:300}
+.headline{font-size:70px;line-height:1.08;font-weight:600;letter-spacing:-.025em}
+.console-head .headline{font-size:64px}
+.annex .headline{font-size:56px}
+.s01 .headline.xl{font-size:118px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.s01 .sub{font-size:46px;font-weight:300}
+.s01 .specs b{font:600 64px/1 var(--sans);letter-spacing:-.03em}
+.s01 .specs > div > span{font-size:26px}
+.head{top:112px}
+.s02 .tl-item b{font:600 64px/1 var(--sans)}
+.s02 .tl-item p{font-size:36px}
+.s02 .timeline{top:380px;gap:44px}
+.check b{font-size:62px;font-weight:600}
+.check p{font-size:36px}
+.s04 .legend-direct li{font-size:36px}
+.s04 .legend-direct li b{font-weight:600}
+.s05 .aside p{font-size:36px;line-height:1.25}
+.s05 .eq-lab{font-size:28px}
+.s06 .giant b{font-family:var(--sans);font-weight:600;letter-spacing:-.06em}
+.s06 .giant p{font-size:32px}
+.s07 .subs{gap:30px}
+.s07 .subs b{font-size:48px;font-weight:600}
+.s07 .subs li{padding-bottom:26px}
+.s07 .subs i{width:68px;height:68px;font-size:36px}
+.s08 figcaption b{font-size:38px;font-weight:600}
+.s08 .why ul{font-size:32px}
+.s09 .print-giant b{font-family:var(--sans);font-weight:600;font-size:132px;letter-spacing:-.05em}
+.s10 .foot-t{font-size:32px}
+.s10 .sens-t{font-weight:600}
+.s10 .chip-t{font-weight:600}
+.s12 .res-t{font-size:32px;font-weight:600}
+.s12 .imu-dead b{font-size:34px;font-weight:600}
+.s12 .imu-dead span{font-size:32px}
+.s13 .alt b{font-family:var(--sans);font-weight:600}
+.s13 .kv span{font-size:30px}
+.s14 .wp-row > span{font-size:30px}
+.s15 .dv-row span{font-size:28px}
+.s15 .stack-lab{font-size:30px;width:320px;line-height:1.3}
+.s15 .stack-lab b{font-size:34px}
+.s15 .mc b{font-family:var(--sans);font-weight:600;font-size:48px}
+.s16 .budget-note{font-size:38px}
+.s16 .budget-ref{font-size:28px}
+.s16 .bg-tot span{font-family:var(--sans);font-weight:600}
+.s17 .missing b{font-size:56px;font-weight:600}
+.s17 .missing span{font-size:32px}
+.s18 .hyp-verdict{font-size:34px}
+.s18 .hyp-verdict b{font-weight:600}
+.s18 .message{font-size:50px;font-weight:600;letter-spacing:-.015em}
+.kicker{font-size:22px;letter-spacing:.16em}
+
+/* ====================================================================
+   Més dinamisme: titulars paraula a paraula i llistes escalonades
+   ==================================================================== */
+.headline .w{display:inline-block}
+.slide.is-active .headline .w{animation:word .75s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 80ms)}
+@keyframes word{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}}
+.slide.is-active .head,.slide.is-active .console-head{animation:none}
+.slide.is-active :is(.s07 .subs li:not(.frag),.s14 .wp-row,.s15 .dv-row,.s13 .kv,.s03 .check,.s18 .check,.s11 .row,.s12 .res){animation:rise .8s var(--ease) both}
+.slide.is-active :is(.wp-row,.dv-row,.kv,.check,.row,.res):nth-child(2){animation-delay:.12s}
+.slide.is-active :is(.wp-row,.dv-row,.kv,.check,.row,.res):nth-child(3){animation-delay:.24s}
+.slide.is-active :is(.wp-row,.dv-row,.kv,.check,.row,.res):nth-child(4){animation-delay:.36s}
+.slide.is-active :is(.wp-row,.dv-row,.kv,.check,.row,.res):nth-child(5){animation-delay:.48s}
+.slide{transform:scale(1.04)}
+.slide.is-active .mc b,.slide.is-active .giant b{animation:glow 1.6s var(--ease) 1.3s both}
+@keyframes glow{40%{text-shadow:0 0 40px rgba(255,106,19,.55)}}
+@media (prefers-reduced-motion:reduce){.slide.is-active .headline .w{animation:none}}
+html[data-mode=print] .slide.is-active .headline .w{animation:none}
+.s01 .left{top:140px;gap:30px}
+.s01 .sub{font-size:42px}
+.s01 .specs b{font-size:58px}
+.s01 .headline.xl{font-size:100px}
+.s01 .left{width:900px}
+.console-head .headline{font-size:60px}
+.s02 .timeline{top:340px;gap:30px}
+.s09 .print-giant{top:350px}.s09 .slicer{top:350px}.s09 .mass-bar{top:690px}
+.s17 .can17{top:300px;height:720px}
+.s17 .missing{top:300px}.s17 .missing li{height:176px}
