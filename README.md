@@ -14,6 +14,7 @@ Amb doble clic a `index.html` també s'obre (100 % sense internet). Llavors la r
 | `index.html` | La presentació (18 pantalles + annex A1–A12) |
 | `speaker.html` | Vista d'orador: notes, temps, pantalla següent (tecla **P** des de la presentació) |
 | `lectura.html` | Versió per llegir sola (scroll), generada del mateix contingut |
+| `dist/CANSAT-50-autocontingut.html` | Tota la presentació en un sol fitxer (`python3 tools/empaqueta.py`) |
 | `dist/CANSAT-50.pdf` | PDF, una pàgina per pantalla |
 | `dist/demo-telemetria-SIMULADA.webm/.gif` | Vídeo de la demo (pla B), amb dades SIMULADES |
 

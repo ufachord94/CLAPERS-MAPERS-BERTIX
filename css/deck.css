@@ -25,7 +25,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
 /* ============ Escenari 16:9 escalat ============ */
 .viewport{position:fixed;inset:0;display:grid;place-items:center}
-.stage{position:relative;width:1920px;height:1080px;transform-origin:center;flex:none}
+.stage{position:absolute;left:50%;top:50%;margin:-540px 0 0 -960px;width:1920px;height:1080px;transform-origin:center;flex:none}
 .slide{position:absolute;inset:0;background:var(--paper);overflow:hidden;
   opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
 .slide.is-active{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
@@ -431,7 +431,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 html[data-mode=preview] .chrome .clock{visibility:hidden}
 html[data-mode=print],html[data-mode=print] body{overflow:visible;height:auto;background:#fff}
 html[data-mode=print] .viewport{position:static;display:block}
-html[data-mode=print] .stage{transform:none;width:auto;height:auto}
+html[data-mode=print] .stage{transform:none;width:auto;height:auto;position:static;margin:0}
 html[data-mode=print] .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;transition:none;break-after:page;page-break-after:always}
 html[data-mode=print] .slide *{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
 html[data-mode=print] .annex-badge{display:none}
