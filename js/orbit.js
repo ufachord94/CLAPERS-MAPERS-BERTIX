@@ -77,14 +77,15 @@
     });
 
     // Terra
-    const grad = g.createRadialGradient(cx - Rp * .35, cy - Rp * .35, Rp * .1, cx, cy, Rp);
-    grad.addColorStop(0, '#24344D'); grad.addColorStop(1, '#141C2A');
-    g.fillStyle = grad; g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#3A4A63'; g.lineWidth = 1.5; g.stroke();
-    // Paral·lels i meridians suaus
-    g.strokeStyle = 'rgba(166,174,187,.12)'; g.lineWidth = 1;
-    for (let i = 1; i < 6; i++) { const yy = cy - Rp + (2 * Rp) * i / 6, hw = Math.sqrt(Rp * Rp - (yy - cy) ** 2); g.beginPath(); g.moveTo(cx - hw, yy); g.lineTo(cx + hw, yy); g.stroke(); }
-    if (Rp > 30) { g.fillStyle = '#A6AEBB'; g.textAlign = 'center'; g.fillText('Terra · R = ' + fmt(R / 1e3, 0) + ' km', cx, cy); }
+    // Atmosfera i Terra (foto Blue Marble de la NASA)
+    const halo = g.createRadialGradient(cx, cy, Rp * .92, cx, cy, Rp * 1.18);
+    halo.addColorStop(0, 'rgba(110,170,255,.45)'); halo.addColorStop(1, 'rgba(110,170,255,0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, Rp * 1.18, 0, Math.PI * 2); g.fill();
+    const img = document.getElementById('img-earth');
+    if (img && img.complete && img.naturalWidth) { g.save(); g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.clip(); const e = Rp * 1.075; g.drawImage(img, cx - e, cy - e, 2 * e, 2 * e); g.restore(); }
+    else { g.fillStyle = '#1B2A44'; g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.fill(); }
+    if (Rp > 30) { g.font = '500 18px "JetBrains Mono"'; const t = 'Terra · R = ' + fmt(R / 1e3, 0) + ' km', tw = g.measureText(t).width;
+      g.fillStyle = 'rgba(5,7,13,.72)'; g.fillRect(cx - tw / 2 - 10, cy - 15, tw + 20, 30); g.fillStyle = '#EEECE6'; g.textAlign = 'center'; g.fillText(t, cx, cy); }
 
     // Òrbita actual
     g.strokeStyle = '#FF6A13'; g.lineWidth = 2.5;

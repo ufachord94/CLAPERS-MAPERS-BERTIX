@@ -13,7 +13,7 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  const INK = '#14161A', INK2 = '#5C6068', RULE = '#D9D7D0', ACC = '#FF6A13', ACC_T = '#B4470E', KO = '#B73636';
+  const INK = '#EEECE6', INK2 = '#A9B1C0', RULE = 'rgba(238,236,230,.22)', ACC = '#FF6A13', ACC_T = '#FF8A3D', KO = '#FF7A7A', BAR = '#8A94A8', PEND = '#FFD84D';
   const dur = (s) => { s = Math.round(s); return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`; };
 
   // ================= 04 · Bala de canó =================
@@ -40,8 +40,10 @@
     const R = val('R_terra'), rL = R + val('altitud'), rG = R + val('ref_geo');
     const W = 1728, k = (W - 60) / rG, y = 60;
     el('line', { x1: 0, y1: y, x2: W, y2: y, stroke: RULE, 'stroke-width': 2 }, strip);
-    el('rect', { x: 0, y: y - 18, width: R * k, height: 36, fill: '#2B3443', rx: 4 }, strip);
-    el('text', { x: 12, y: y + 8, fill: '#F6F5F1', 'font-size': 22, 'font-family': 'JetBrains Mono' }, strip, 'Terra');
+    const er = R * k, dfs = el('defs', {}, strip), cp = el('clipPath', { id: 's06-clip' }, dfs), cc = el('clipPath', { id: 's06-disc' }, dfs);
+    el('rect', { x: 0, y: 0, width: W, height: 120 }, cp); el('circle', { cx: 0, cy: y, r: er }, cc);
+    el('image', { 'clip-path': 'url(#s06-disc)', href: (document.getElementById('img-earth') || {}).src || '', x: -er * 1.075, y: y - er * 1.075, width: 2.15 * er, height: 2.15 * er }, el('g', { 'clip-path': 'url(#s06-clip)' }, strip));
+    el('text', { x: 14, y: y + 50, fill: '#FFFFFF', 'font-size': 22, 'font-family': 'JetBrains Mono', 'paint-order': 'stroke', stroke: 'rgba(5,7,13,.8)', 'stroke-width': 5 }, strip, 'Terra');
     [[rL, ACC, `${fmt(val('altitud'), 1)} km`, 'start'], [rG, INK, `${fmt(val('ref_geo'))} km`, 'end']].forEach(([r, c, t, a]) => {
       el('circle', { cx: r * k, cy: y, r: 11, fill: c }, strip);
       el('text', { x: r * k + (a === 'start' ? 18 : -18), y: y - 26, 'text-anchor': a, fill: c === ACC ? ACC_T : INK, 'font-size': 24, 'font-family': 'JetBrains Mono' }, strip, t);
@@ -87,9 +89,9 @@
     rows.forEach((r, i) => {
       const y = y0 + 50 + i * 58;
       el('text', { x: 0, y: y + 30, fill: INK, 'font-size': 24, 'font-family': 'Space Grotesk' }, svg, r.label);
-      el('rect', { x: x0, y: y + 6, width: Math.max(2, r.v / max * w), height: 34, fill: r.pend ? 'url(#hatch)' : '#3A3F47', rx: 3 }, svg);
+      el('rect', { x: x0, y: y + 6, width: Math.max(2, r.v / max * w), height: 34, fill: r.pend ? 'url(#hatch)' : BAR, rx: 3 }, svg);
       const t = el('text', { x: x0 + r.v / max * w + 12, y: y + 31, fill: INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, svg, fmt(r.v, d) + unit);
-      if (r.pend) { t.setAttribute('fill', '#8A5A00'); el('text', { x: x0 + r.v / max * w + 12, y: y + 56, fill: '#8A5A00', 'font-size': 17, 'font-family': 'JetBrains Mono', 'font-weight': 700 }, svg, r.pend); }
+      if (r.pend) { t.setAttribute('fill', PEND); el('text', { x: x0 + r.v / max * w + 12, y: y + 56, fill: PEND, 'font-size': 17, 'font-family': 'JetBrains Mono', 'font-weight': 700 }, svg, r.pend); }
     });
   }
   function defs(svg) {
@@ -112,10 +114,10 @@
     el('line', { x1: 60, y1: yS(lim), x2: 500, y2: yS(lim), stroke: KO, 'stroke-width': 2, 'stroke-dasharray': '8 6' }, pr);
     el('text', { x: 500, y: yS(lim) + 28, 'text-anchor': 'end', fill: KO, 'font-size': 19, 'font-family': 'JetBrains Mono' }, pr, `límit del sensor: ${fmt(lim)} hPa`);
     const pts = [{ v: val('pressio_repos'), t: 'En repòs' }, { v: val('pressio_bufant'), t: 'Bufant', pend: true }];
-    el('line', { x1: x, y1: yS(pts[0].v), x2: x, y2: yS(pts[1].v), stroke: '#3A3F47', 'stroke-width': 3 }, pr);
+    el('line', { x1: x, y1: yS(pts[0].v), x2: x, y2: yS(pts[1].v), stroke: BAR, 'stroke-width': 3 }, pr);
     pts.forEach(p => {
-      el('circle', { cx: x, cy: yS(p.v), r: 12, fill: p.pend ? 'url(#hatch)' : '#3A3F47', stroke: p.pend ? '#8A5A00' : 'none', 'stroke-width': 2 }, pr);
-      el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? '#8A5A00' : INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
+      el('circle', { cx: x, cy: yS(p.v), r: 12, fill: p.pend ? 'url(#hatch)' : BAR, stroke: p.pend ? PEND : 'none', 'stroke-width': 2 }, pr);
+      el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? PEND : INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
       el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Space Grotesk' }, pr, p.t + (p.pend ? ' · PENDENT #2' : ''));
     });
   }
@@ -132,7 +134,7 @@
     const R = val('R_terra'), r = R + val('altitud'), k = 520 / R, cx = 490, cy = 700;
     const Rp = R * k, rp = r * k, a = Math.acos(R / r), a10 = val('finestra_10') / val('finestra_0') * a;
     const P = (rad, ang) => [cx + rad * Math.sin(ang), cy - rad * Math.cos(ang)];
-    el('circle', { cx, cy, r: Rp, fill: '#18202E', stroke: '#3A4A63', 'stroke-width': 2 }, w);
+    el('circle', { cx, cy, r: Rp, fill: 'rgba(8,12,22,.62)', stroke: 'rgba(120,170,255,.55)', 'stroke-width': 3 }, w);
     el('circle', { cx, cy, r: rp, fill: 'none', stroke: 'rgba(166,174,187,.35)', 'stroke-width': 1.5, 'stroke-dasharray': '4 8' }, w);
     const arc = (ang, col, sw) => { const [x1, y1] = P(rp, -ang), [x2, y2] = P(rp, ang); return el('path', { d: `M${x1} ${y1} A${rp} ${rp} 0 0 1 ${x2} ${y2}`, fill: 'none', stroke: col, 'stroke-width': sw, 'stroke-linecap': 'round' }, w); };
     arc(a, 'rgba(255,106,19,.45)', 8); arc(a10, ACC, 8);

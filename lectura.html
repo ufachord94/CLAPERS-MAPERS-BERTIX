@@ -9,6 +9,7 @@
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/space.css">
 </head>
 <body class="lectura">
 <header class="read-head">
@@ -17,15 +18,14 @@
   <p class="read-sub">Versió per llegir de la presentació. Fes scroll: la llauna puja cap a l'òrbita.</p>
 </header>
 <aside class="rail" aria-hidden="true"><div class="rail-track"><i class="rail-can"></i></div><span class="rail-alt" id="rail-alt">0 km</span></aside>
+<div class="img-store" hidden><img id="img-earth" src="assets/nasa/GSFC_20171208_Archive_e002131.jpg" alt=""></div>
 <main class="read">
 <article class="chap" id="p1">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 01 · BRIEFING ===================== -->
 <section class="slide s01" data-n="1" data-phase="01 Briefing" data-clock="-600" data-time="40">
-  <img class="photo" src="assets/img/llauna.jpg" alt="El prototip CANSAT-50: un cilindre blanc imprès en PLA, amb finestres hexagonals i les lletres EMT gravades">
-  <svg class="orbit" viewBox="0 0 900 1080" aria-hidden="true">
-    <ellipse cx="455" cy="560" rx="380" ry="118" transform="rotate(-14 455 560)" pathLength="100"/>
-    <circle cx="798.7" cy="438.2" r="9"/>
-  </svg>
+  <div class="globe" id="globe"><img class="globe-still" src="assets/nasa/GSFC_20171208_Archive_e002131.jpg" alt="La Terra vista des de l'espai (NASA, Blue Marble)"><canvas id="globe-c" aria-hidden="true"></canvas></div>
+  <figure class="can-card"><img src="assets/img/llauna.jpg" alt="El prototip CANSAT-50: un cilindre blanc imprès en PLA, amb finestres hexagonals i les lletres EMT gravades"><figcaption>El prototip</figcaption></figure>
+  <p class="photo-credit s01-credit">Terra: NASA Blue Marble / Visible Earth</p>
   <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
   <div class="left">
     <p class="kicker">Treball de recerca · Defensa</p>
@@ -44,7 +44,7 @@
 </article>
 <article class="chap" id="p2">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 02 · BRIEFING · CubeSats ===================== -->
-<section class="slide s02" data-n="2" data-phase="01 Briefing" data-clock="-570" data-time="35" data-source="Font: TR, annex D · fotografia: CubeSat.net (fig. 16 del TR)">
+<section class="slide s02 photo-slide" data-n="2" data-phase="01 Briefing" data-clock="-570" data-time="35" data-source="Font: TR, annex D · foto: NASA, CubeSats alliberats des de l'ISS (iss038e044916, 2014)">
   <div class="head"><h2 class="headline">Des de <span data-v="cubesat_any_text"></span>, els CubeSats porten l'espai de les agències a les universitats</h2></div>
   <div class="timeline">
     <div class="tl-axis"></div>
@@ -58,28 +58,32 @@
     <div class="u" style="--h:3"><i></i><i></i><i></i><span>3U</span></div>
     <div class="u six" style="--h:3"><i></i><i></i><i></i><i></i><i></i><i></i><span>6U</span></div>
   </div>
-  <figure class="photo-cube"><img src="assets/tr/fig16-xassis-cubesat-1u.png" alt="Xassís d'alumini d'un CubeSat 1U"><figcaption>Xassís d'un CubeSat 1U</figcaption></figure>
+  <figure class="bleed bleed-right kb"><img src="assets/nasa/iss038e044916.jpg" alt="Dos CubeSats acabats d'alliberar des de l'Estació Espacial Internacional, amb la Terra i els núvols al fons"></figure>
+  <p class="photo-tag">CubeSats reals alliberats des de l'ISS · NASA, 2014</p>
 </section></div></div>
   <p class="prose"><span class="pnum">02</span>Fins fa poc, fer satèl·lits era cosa d&#x27;agències i de pressupostos milionaris. El 1999, Cal Poly i Stanford van crear el CubeSat: un cub de 10 centímetres. Com que la mida està estandarditzada, universitats i escoles poden posar satèl·lits en òrbita. Aquest és el meu punt de partida.</p>
 </article>
 <article class="chap" id="p3">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 03 · BRIEFING · Hipòtesi ===================== -->
-<section class="slide s03" data-n="3" data-phase="01 Briefing" data-clock="-540" data-time="25" data-source="Font: TR, introducció (p. 5)">
+<section class="slide s03" data-n="3" data-phase="01 Briefing" data-clock="-540" data-time="25" data-source="Font: TR, introducció (p. 5) · foto: NASA, horitzó terrestre des de l'ISS (iss040e080833)">
   <div class="head"><h2 class="headline">La meva hipòtesi: podré construir el prototip, però no un que sobrevisqui a l'espai</h2></div>
   <div class="checks">
     <div class="check"><span class="box" aria-hidden="true"></span><div><b>Prototip funcional</b><p>Mesura i transmet dades a terra</p></div></div>
     <div class="check"><span class="box" aria-hidden="true"></span><div><b>Apte per a l'espai</b><p>Sobreviu al llançament, al buit i a la radiació</p></div></div>
   </div>
+  <figure class="bleed bleed-bottom kb"><img src="assets/nasa/iss040e080833.jpg" alt="L'horitzó de la Terra amb el Sol, fotografiat des de l'Estació Espacial Internacional"></figure>
   <p class="verdict-later mono">Veredicte a la pantalla 18 →</p>
 </section></div></div>
   <p class="prose"><span class="pnum">03</span>La meva hipòtesi tenia dues parts. Sí: podré construir un prototip que funcioni. No: no serà prou bo per sobreviure a l&#x27;espai. Aquestes caselles queden buides fins al final.</p>
 </article>
 <article class="chap" id="p4">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 04 · FÍSICA · Bala de canó ===================== -->
-<section class="slide s04" data-n="4" data-phase="02 Física de vol" data-clock="-480" data-time="50" data-source="Experiment mental de Newton, «A treatise of the system of the world» (1728) · TR 2.2.1">
+<section class="slide s04" data-n="4" data-phase="02 Física de vol" data-clock="-480" data-time="50" data-source="Experiment mental de Newton, «A treatise of the system of the world» (1728) · TR 2.2.1 · Terra: NASA Blue Marble">
   <div class="head"><h2 class="headline">Un satèl·lit no flota: cau sense parar, però tan ràpid que mai toca terra</h2></div>
   <svg class="cannon" viewBox="0 0 1000 760" aria-label="Quatre trajectòries de la bala de canó de Newton">
-    <defs><clipPath id="s04-out"><rect x="0" y="0" width="1000" height="760"/></clipPath></defs>
+    <defs><clipPath id="s04-clip"><circle cx="500" cy="440" r="250"/></clipPath><radialGradient id="s04-atm"><stop offset=".86" stop-color="#6EAAFF" stop-opacity=".5"/><stop offset="1" stop-color="#6EAAFF" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="500" cy="440" r="290" fill="url(#s04-atm)"/>
+    <image href="assets/nasa/GSFC_20171208_Archive_e002131.jpg" x="231" y="171" width="538" height="538" clip-path="url(#s04-clip)"/>
     <circle class="earth" cx="500" cy="440" r="250"/>
     <path class="mountain" d="M470 196 L500 150 L530 196 Z"/>
     <rect class="gun" x="496" y="138" width="34" height="12" rx="3"/>
@@ -100,20 +104,20 @@
 </article>
 <article class="chap" id="p5">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 05 · FÍSICA · F_g = F_c ===================== -->
-<section class="slide s05" data-n="5" data-phase="02 Física de vol" data-clock="-450" data-time="50" data-source="TR 2.2.2–2.2.3 · m: massa del satèl·lit · M: massa de la Terra · r: distància al centre de la Terra">
+<section class="slide s05" data-n="5" data-phase="02 Física de vol" data-clock="-450" data-time="50" data-source="TR 2.2.2–2.2.3 · m: massa del satèl·lit · M: massa de la Terra · r: distància al centre de la Terra · foto: NASA (iss075e0155884)">
   <div class="head"><h2 class="headline">La gravetat fa de força centrípeta: la velocitat només depèn de l'altura</h2></div>
   <div class="eqs">
     <div class="eq frag"><span class="eq-lab">Gravetat = centrípeta</span><div class="tex" data-tex="G\,\frac{M\,m}{r^{2}} \;=\; m\,\frac{v^{2}}{r}"></div></div>
     <div class="eq frag"><span class="eq-lab">La massa del satèl·lit s'anul·la</span><div class="tex" data-tex="G\,\frac{M\,\cancel{m}}{r^{\cancel{2}}} \;=\; \cancel{m}\,\frac{v^{2}}{\cancel{r}}"></div></div>
     <div class="eq frag result"><span class="eq-lab">Velocitat orbital</span><div class="tex" data-tex="v=\sqrt{\dfrac{G\,M}{r}}"></div></div>
   </div>
-  <p class="aside frag">Una llauna de <span data-v="massa_prototip"></span>&nbsp;g i un satèl·lit d'una tona, a la mateixa altura, van exactament igual de ràpid.</p>
+  <div class="aside frag"><figure><img src="assets/nasa/iss075e0155884.jpg" alt="L'Estació Espacial Internacional en òrbita amb l'horitzó terrestre al fons"><figcaption>L'ISS fa la volta a la Terra a uns <span data-v="ref_iss"></span>&nbsp;km · NASA</figcaption></figure><p>Una llauna de <span data-v="massa_prototip"></span>&nbsp;g i l'Estació Espacial, a la mateixa altura, anirien exactament igual de ràpid.</p></div>
 </section></div></div>
   <p class="prose"><span class="pnum">05</span>La gravetat és justament la força centrípeta que corba la trajectòria. Si les igualo, la massa del satèl·lit surt a les dues bandes i s&#x27;anul·la. Queda v igual a l&#x27;arrel de GM partit per r: només depèn de l&#x27;altura. La meva llauna i un satèl·lit d&#x27;una tona, a la mateixa altura, van igual de ràpid.</p>
 </article>
 <article class="chap" id="p6">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 06 · FÍSICA · Xifra gegant ===================== -->
-<section class="slide s06" data-n="6" data-phase="02 Física de vol" data-clock="-420" data-time="40" data-source="Recalculat amb T = 2π√(r³/GM) · TR 2.2.4.3 i 4.1.1 · GEO: dia sideri">
+<section class="slide s06" data-n="6" data-phase="02 Física de vol" data-clock="-420" data-time="40" data-source="Recalculat amb T = 2π√(r³/GM) · TR 2.2.4.3 i 4.1.1 · GEO: dia sideri · Terra: NASA Blue Marble">
   <div class="head"><h2 class="headline">Com més amunt, més lent: de <span data-v="periode_min"></span> minuts per volta a un dia sencer</h2></div>
   <div class="giants">
     <div class="giant"><b class="mono accent"><span data-v="periode_min"></span><small>min</small></b><p>per volta a <span data-v="altitud" data-d="1"></span>&nbsp;km · la missió del TR</p></div>
@@ -279,7 +283,8 @@
 </article>
 <article class="chap" id="p14">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 14 · SIMULACIÓ · Finestra ===================== -->
-<section class="slide dark s14" data-n="14" data-phase="05 Simulació orbital" data-clock="-40" data-time="40" data-source="TR 4.1.2 · λ = arccos(R·cos ε / r) − ε · t = 2λ/ω · sense rotació terrestre · passades/dia: estimació del TR">
+<section class="slide dark s14" data-n="14" data-phase="05 Simulació orbital" data-clock="-40" data-time="40" data-source="TR 4.1.2 · λ = arccos(R·cos ε / r) − ε · t = 2λ/ω · sense rotació terrestre · passades/dia: estimació del TR · foto: NASA, península Ibèrica de nit (iss030e010008)">
+  <figure class="bleed bleed-full kb dim"><img src="assets/nasa/iss030e010008.jpg" alt="La península Ibèrica de nit fotografiada des de l'Estació Espacial Internacional"></figure>
   <div class="grid-bg"></div>
   <div class="console-head"><h2 class="headline">Des de Catalunya l'escoltaríem <span data-v="finestra_mitjana"></span> minuts per passada, <span data-v="finestra_0_min" data-d="1"></span> com a màxim</h2></div>
   <svg class="window" viewBox="0 0 980 720" id="s14-svg" aria-label="Triangle entre el centre de la Terra, l'estació a Catalunya i el satèl·lit a l'horitzó"></svg>
@@ -294,7 +299,8 @@
 </article>
 <article class="chap" id="p15">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 15 · SIMULACIÓ · Tsiolkovski ===================== -->
-<section class="slide dark s15" data-n="15" data-phase="05 Simulació orbital" data-clock="-20" data-time="40" data-source="TR 4.2 · Isp = 315 s · pèrdues de 1.600 m/s: supòsit · coet d'una sola etapa: ordre de magnitud">
+<section class="slide dark s15" data-n="15" data-phase="05 Simulació orbital" data-clock="-20" data-time="40" data-source="TR 4.2 · Isp = 315 s · pèrdues de 1.600 m/s: supòsit · coet d'una sola etapa: ordre de magnitud · foto: NASA/Joel Kowsky, llançament d'Artemis I (2022)">
+  <figure class="bleed bleed-full kb dim launch"><img src="assets/nasa/NHQ202211160031.jpg" alt="Enlairament nocturn del coet SLS de la missió Artemis I, amb una gran columna de foc i fum"></figure>
   <div class="grid-bg"></div>
   <div class="console-head"><h2 class="headline">Per pujar-hi <span data-v="massa_vol"></span>&nbsp;g calen, com a mínim, <span data-v="combustible_prototip" data-d="2"></span>&nbsp;kg de combustible</h2></div>
   <div class="dv">
@@ -321,14 +327,14 @@
 </article>
 <article class="chap" id="p17">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 17 · REENTRADA · El que falta ===================== -->
-<section class="slide s17" data-n="17" data-phase="06 Reentrada" data-clock="-5" data-time="45" data-source="TR, conclusions (p. 41) i 2.3.1">
+<section class="slide s17" data-n="17" data-phase="06 Reentrada" data-clock="-5" data-time="45" data-source="TR, conclusions (p. 41) i 2.3.1 · foto: NASA/JPL-Caltech/Blue Canyon Technologies (PIA22458)">
   <div class="head"><h2 class="headline">Li falten energia, ràdio, blindatge i un material que aguanti més de <span data-v="pla_estovament"></span>&nbsp;°C</h2></div>
   <img class="can17" src="assets/img/llauna.jpg" alt="El prototip">
   <svg class="callouts" viewBox="0 0 1920 1080" aria-hidden="true">
     <path d="M560 380 L760 300 H900"/><path d="M600 560 L760 520 H900"/><path d="M560 720 L760 740 H900"/><path d="M520 880 L760 960 H900"/>
   </svg>
   <ol class="missing">
-    <li class="frag"><b>Energia</b><span>Panells solars i bateries per als eclipsis. Ara: cable USB.</span></li>
+    <li class="frag has-ref"><div><b>Energia</b><span>Panells solars i bateries per als eclipsis. Ara: cable USB.</span></div><figure class="ref"><img src="assets/nasa/PIA22458.jpg" alt="El CubeSat TEMPEST-D amb els panells solars desplegats, en un laboratori"><figcaption>CubeSat TEMPEST-D · NASA/JPL</figcaption></figure></li>
     <li class="frag"><b>Ràdio</b><span>Antena per parlar a més de <span data-v="distancia_TR"></span>&nbsp;km. Ara: cable USB.</span></li>
     <li class="frag"><b>Blindatge</b><span>Electrònica protegida contra la radiació.</span></li>
     <li class="frag"><b>Material</b><span>El PLA s'estova a <span data-v="pla_estovament"></span>&nbsp;°C; a l'espai cal metall certificat.</span></li>
@@ -338,7 +344,8 @@
 </article>
 <article class="chap" id="p18">
   <div class="read-frame"><div class="read-stage"><!-- ===================== 18 · REENTRADA · Veredicte ===================== -->
-<section class="slide s18" data-n="18" data-phase="06 Reentrada" data-clock="0" data-time="35" data-source="Pau Clapera Ruiz · TR 2n Batxillerat A · EMT · tutor: Pedro Muñoz">
+<section class="slide s18" data-n="18" data-phase="06 Reentrada" data-clock="0" data-time="35" data-source="Pau Clapera Ruiz · TR 2n Batxillerat A · EMT · tutor: Pedro Muñoz · foto: NASA, sortida del Sol des del transbordador (STS052-23-022)">
+  <figure class="bleed bleed-full kb dim sunrise"><img src="assets/nasa/STS052-23-022.jpg" alt="Sortida del Sol sobre l'horitzó de la Terra, fotografiada des del transbordador espacial"></figure>
   <div class="head"><h2 class="headline">No es pot anar a l'espai amb <span data-v="pressupost_limit"></span>&nbsp;€, però sí entendre com s'hi va</h2></div>
   <div class="checks final">
     <div class="check yes"><span class="box" aria-hidden="true">✓</span><div><b>Prototip funcional</b><p>Mesura i transmet a terra, amb 2 dels 3 sensors</p></div></div>
@@ -360,6 +367,8 @@
 <script src="js/telemetry.js"></script>
 <script src="js/orbit.js"></script>
 <script src="js/slides.js"></script>
+<script src="assets/vendor/three/three.min.js"></script>
+<script src="js/space.js"></script>
 
 <script>
 (function(){

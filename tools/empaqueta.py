@@ -18,9 +18,14 @@ kx = re.sub(r'url\((fonts/[^)]+\.woff2)\)', lambda m: f'url({b64("assets/vendor/
 kx = re.sub(r',url\(fonts/[^)]+\.(woff|ttf)\) format\("[a-z]+"\)', '', kx)
 h = re.sub(r'<link rel="preload"[^>]*>\n?', '', h)
 h = h.replace('<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">', f'<style>{kx}</style>')
+sp = re.sub(r'url\(\.\./(assets/img/[^)]+)\)', lambda m: f'url({b64(m.group(1), "image/jpeg")})', rd('css/space.css'))
 h = h.replace('<link rel="stylesheet" href="css/deck.css">', f'<style>{css}</style>')
+h = h.replace('<link rel="stylesheet" href="css/space.css">', f'<style>{sp}</style>')
 cache = {}
-h = re.sub(r'src="(assets/(?:img|tr)/[^"]+)"', lambda m: f'src="{cache.setdefault(m.group(1), img(m.group(1)))}"', h)
+def keep(p):  # textures i PNG amb transparència: tal qual
+    return f'data:image/{"png" if p.endswith(".png") else "jpeg"};base64,' + base64.b64encode(open(os.path.join(R, p), 'rb').read()).decode()
+def pick(p): return keep(p) if ('earth_' in p) else img(p)
+h = re.sub(r'(src|href)="(assets/(?:img|tr|nasa)/[^"]+)"', lambda m: f'{m.group(1)}="{cache.setdefault(m.group(2), pick(m.group(2)))}"', h)
 h = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + rd(m.group(1)).replace('</script', '<\\/script') + '</script>', h)
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
 out = os.path.join(R, 'dist', 'CANSAT-50-autocontingut.html')

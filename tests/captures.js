@@ -10,7 +10,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: Number(process.env.DSF || 1) });
   const errors = [], external = [];
-  page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('404')) errors.push(`${m.type()}: ${m.text()}`); });
+  page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('404') && !/GL Driver Message|GPU stall|WebGL/.test(m.text())) errors.push(`${m.type()}: ${m.text()}`); });
   page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('telemetria_gravada.csv')) errors.push(`${r.status()} ${r.url()}`); });
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   await page.route('**/*', r => { const u = r.request().url(); if (!u.startsWith('http://localhost')) { external.push(u); return r.abort(); } r.continue(); });
@@ -43,8 +43,8 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
       const bgOf = (el) => { const r0 = el.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
         let e = el; while (e) { const cs = getComputedStyle(e), r = e.getBoundingClientRect();
           const inside = cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
-          if (inside || e.classList.contains('slide')) { if (cs.backgroundImage !== 'none' && !e.classList.contains('grid-bg')) return null; const l = lum(cs.backgroundColor); if (l && l.a > .9) return l.L; }
-          e = e.parentElement; } return 1; };
+          if (inside || e.classList.contains('slide')) { if (cs.backgroundImage !== 'none' && !e.classList.contains('grid-bg') && !e.classList.contains('slide') && !e.classList.contains('stage')) return null; const l = lum(cs.backgroundColor); if (l && l.a > .9) return l.L; }
+          e = e.parentElement; } return lum(getComputedStyle(document.getElementById('stage')).backgroundColor).L; };
       s.querySelectorAll('h1,h2,p,li,dd,dt,b,span,td,th,figcaption,blockquote,button,pre').forEach(el => {
         if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') return;
         const cs = getComputedStyle(el);

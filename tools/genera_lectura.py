@@ -29,6 +29,7 @@ out = f'''{head}<body class="lectura">
   <p class="read-sub">Versió per llegir de la presentació. Fes scroll: la llauna puja cap a l'òrbita.</p>
 </header>
 <aside class="rail" aria-hidden="true"><div class="rail-track"><i class="rail-can"></i></div><span class="rail-alt" id="rail-alt">0 km</span></aside>
+<div class="img-store" hidden><img id="img-earth" src="assets/nasa/GSFC_20171208_Archive_e002131.jpg" alt=""></div>
 <main class="read">
 {chr(10).join(chapters)}
 </main>
