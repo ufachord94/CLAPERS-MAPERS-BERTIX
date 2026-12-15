@@ -1,0 +1,10 @@
+CANSAT-50 · Es pot fer un satèl·lit amb menys de 50 €?
+Treball de recerca de Pau Clapera Ruiz
+
+1) CANSAT-50-presentacio.html  ->  doble clic. S'obre al navegador (Chrome, Edge, Firefox o Safari).
+   No cal internet ni instal·lar res.
+   Avançar: fletxa dreta, espai o clic · Enrere: fletxa esquerra · F: pantalla completa · A: annex
+
+2) CANSAT-50.pdf  ->  la mateixa presentació en PDF, una pàgina per pantalla (per imprimir o mirar al mòbil).
+
+3) demo-telemetria-SIMULADA.gif  ->  vídeo curt de la demo de telemetria (dades simulades).
