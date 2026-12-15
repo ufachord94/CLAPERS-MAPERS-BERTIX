@@ -1,6 +1,6 @@
 {
  "font": "TR Pau Clapera, 'És possible dissenyar un satèl·lit amb menys de 50 €?' (51 pàg.)",
- "nota": "pagina_TR = número de pàgina impresa = pàgina del PDF. estat: verificat | recalculat | PENDENT. Recalculs: tools/recalcul.py",
+ "nota": "pagina_TR = número de pàgina impresa = pàgina del PDF. estat: verificat | recalculat | estimacio_TR | suposit | extern | PENDENT. Recalculs: tools/recalcul.py",
  "dades": [
   {
    "id": "pressupost_limit",
@@ -16,8 +16,8 @@
    "unitat": "€",
    "context": "Cost total del prototip (suma annex A)",
    "pagina_TR": 45,
-   "estat": "PENDENT",
-   "nota": "Abstract diu 47,62 € (p. 2). Suma recalculada = 48,46 €. Incoherència #1"
+   "estat": "verificat",
+   "nota": "Resolt #1: 48,46 € a tot arreu"
   },
   {
    "id": "marge_pressupost",
@@ -25,8 +25,8 @@
    "unitat": "€",
    "context": "50 − 48,46",
    "pagina_TR": 45,
-   "estat": "PENDENT",
-   "nota": "Depèn de #1"
+   "estat": "recalculat",
+   "nota": "Resolt #1"
   },
   {
    "id": "cost_esp32",
@@ -82,8 +82,8 @@
    "unitat": "€",
    "context": "48,46 + 8,99 si es substitueix l'MPU6050",
    "pagina_TR": 45,
-   "estat": "PENDENT",
-   "nota": "Calculat per mi, no surt al TR. Incoherència #13"
+   "estat": "recalculat",
+   "nota": "Resolt #14: s'assumeix i es diu a la presentació"
   },
   {
    "id": "canSat_diametre",
@@ -179,8 +179,8 @@
    "unitat": "g",
    "context": "Pila alcalina AA (supòsit de vol)",
    "pagina_TR": 40,
-   "estat": "PENDENT",
-   "nota": "Incoherència #6: el prototip s'alimenta per USB"
+   "estat": "verificat",
+   "nota": "Resolt #6: presentat com a supòsit de vol (i insuficient)"
   },
   {
    "id": "massa_vol",
@@ -188,8 +188,8 @@
    "unitat": "g",
    "context": "80 g + pila AA",
    "pagina_TR": 40,
-   "estat": "PENDENT",
-   "nota": "Incoherència #6"
+   "estat": "verificat",
+   "nota": "Resolt #6: supòsit de vol"
   },
   {
    "id": "pla_estovament",
@@ -367,8 +367,8 @@
    "unitat": "lux",
    "context": "Llanterna al mínim",
    "pagina_TR": 33,
-   "estat": "PENDENT",
-   "nota": "El mètode diu 'màxima potència' dues vegades. Incoherència #9"
+   "estat": "verificat",
+   "nota": "Resolt #9: màxim / mínim / llums apagats"
   },
   {
    "id": "lux_fosc",
@@ -474,8 +474,8 @@
    "unitat": "°/volta",
    "context": "360° / 15 (desplaçament longitudinal)",
    "pagina_TR": 35,
-   "estat": "PENDENT",
-   "nota": "El TR l'anomena 'inclinació'. Incoherència #7"
+   "estat": "recalculat",
+   "nota": "Resolt #7: 'desplaçament longitudinal'"
   },
   {
    "id": "omega",
@@ -517,8 +517,8 @@
    "unitat": "passades",
    "context": "Des de Catalunya",
    "pagina_TR": 37,
-   "estat": "PENDENT",
-   "nota": "Estimació no calculada al TR. Incoherència #3/#12"
+   "estat": "estimacio_TR",
+   "nota": "Resolt #3: estimació del TR, no calculada"
   },
   {
    "id": "finestra_mitjana",
@@ -526,8 +526,8 @@
    "unitat": "min",
    "context": "Mitjana per passada",
    "pagina_TR": 37,
-   "estat": "PENDENT",
-   "nota": "Les conclusions diuen 8–12 min. Incoherència #3"
+   "estat": "estimacio_TR",
+   "nota": "Resolt #3: 'fins a 8–12 min; uns 5–8 de mitjana'"
   },
   {
    "id": "temps_diari",
@@ -535,8 +535,8 @@
    "unitat": "min/dia",
    "context": "Total diari",
    "pagina_TR": 37,
-   "estat": "PENDENT",
-   "nota": "Estimació no calculada"
+   "estat": "estimacio_TR",
+   "nota": "Estimació del TR"
   },
   {
    "id": "distancia_horitzo",
@@ -560,8 +560,8 @@
    "unitat": "m/s",
    "context": "Pèrdues per gravetat i fregament (supòsit)",
    "pagina_TR": 38,
-   "estat": "PENDENT",
-   "nota": "Supòsit sense font. Incoherència #12"
+   "estat": "suposit",
+   "nota": "Resolt #12: supòsit habitual, sense font pròpia"
   },
   {
    "id": "dv_total",
@@ -617,8 +617,8 @@
    "unitat": "kg",
    "context": "0,103 × 23,05 (ordre de magnitud, una sola etapa)",
    "pagina_TR": 40,
-   "estat": "PENDENT",
-   "nota": "Incoherència #12: m_f inclou l'estructura del coet"
+   "estat": "recalculat",
+   "nota": "Resolt #12: ordre de magnitud i cota inferior"
   },
   {
    "id": "ref_iss",
@@ -626,17 +626,17 @@
    "unitat": "km",
    "context": "Altitud aproximada ISS (marca del simulador)",
    "pagina_TR": null,
-   "estat": "PENDENT",
-   "nota": "No surt al TR amb xifra. Confirmar si es manté"
+   "estat": "extern",
+   "nota": "Dada externa, no surt al TR; marcada a pantalla"
   },
   {
    "id": "ref_gps",
-   "valor": 20200,
+   "valor": 20000,
    "unitat": "km",
-   "context": "GPS (MEO). TR diu 'habitualment uns 20.000 km'",
+   "context": "MEO/GPS, 'habitualment uns 20.000 km'",
    "pagina_TR": 16,
-   "estat": "PENDENT",
-   "nota": "Usar 20.000 km (xifra del TR) o 20.200?"
+   "estat": "verificat",
+   "nota": "Resolt: s'usa la xifra del TR, 20.000 km"
   },
   {
    "id": "ref_geo",
@@ -660,8 +660,8 @@
    "unitat": "N·m²/kg²",
    "context": "Sempre positiva a la presentació (el TR posa −)",
    "pagina_TR": 8,
-   "estat": "PENDENT",
-   "nota": "Incoherència #8"
+   "estat": "verificat",
+   "nota": "Resolt #8: sempre positiva"
   },
   {
    "id": "M_terra",

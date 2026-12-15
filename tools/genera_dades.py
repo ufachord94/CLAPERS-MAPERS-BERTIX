@@ -100,7 +100,23 @@ a("R_terra",6371,"km","",8,V)
 # Història
 a("cubesat_any",1999,"","Cal Poly (Puig-Suari) + Stanford (Twiggs)",50,V)
 a("cubesat_massa_max",1.33,"kg","Massa màxima 1U (fins a 2,0 kg segons llançador)",50,V)
+# Decisions del 15/12/2026: propostes d'incoherencies.md acceptades
+RES={"cost_total":(V,"Resolt #1: 48,46 € a tot arreu"),"marge_pressupost":(R,"Resolt #1"),
+ "cost_amb_mpu_nou":(R,"Resolt #14: s'assumeix i es diu a la presentació"),
+ "massa_pila_AA":(V,"Resolt #6: presentat com a supòsit de vol (i insuficient)"),"massa_vol":(V,"Resolt #6: supòsit de vol"),
+ "lux_min":(V,"Resolt #9: màxim / mínim / llums apagats"),
+ "desplacament":(R,"Resolt #7: 'desplaçament longitudinal'"),
+ "passades_dia":("estimacio_TR","Resolt #3: estimació del TR, no calculada"),"finestra_mitjana":("estimacio_TR","Resolt #3: 'fins a 8–12 min; uns 5–8 de mitjana'"),
+ "temps_diari":("estimacio_TR","Estimació del TR"),
+ "dv_perdues":("suposit","Resolt #12: supòsit habitual, sense font pròpia"),
+ "combustible_prototip":(R,"Resolt #12: ordre de magnitud i cota inferior"),
+ "ref_iss":("extern","Dada externa, no surt al TR; marcada a pantalla"),
+ "ref_gps":(V,"Resolt: s'usa la xifra del TR, 20.000 km"),
+ "G":(V,"Resolt #8: sempre positiva")}
+for e in d:
+    if e["id"] in RES: e["estat"],e["nota"]=RES[e["id"]]
+    if e["id"]=="ref_gps": e["valor"]=20000; e["context"]="MEO/GPS, 'habitualment uns 20.000 km'"
 json.dump(dict(font="TR Pau Clapera, 'És possible dissenyar un satèl·lit amb menys de 50 €?' (51 pàg.)",
-  nota="pagina_TR = número de pàgina impresa = pàgina del PDF. estat: verificat | recalculat | PENDENT. Recalculs: tools/recalcul.py",
+  nota="pagina_TR = número de pàgina impresa = pàgina del PDF. estat: verificat | recalculat | estimacio_TR | suposit | extern | PENDENT. Recalculs: tools/recalcul.py",
   dades=d),open("data/dades.json","w"),ensure_ascii=False,indent=1)
 print(len(d),"entrades;",sum(x['estat']==P for x in d),"PENDENT")

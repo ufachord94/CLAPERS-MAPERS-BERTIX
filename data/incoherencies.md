@@ -1,9 +1,12 @@
-# Incoherències del TR · estat PENDENT
+# Incoherències del TR
+
+> **Decisió 15/12/2026: propostes acceptades.** S'apliquen a la presentació tal com diu la columna «Proposta».
+> **Encara obertes (falten dades, no decisió):** #2 (repetir la prova de pressió), #13 (codi actual de l'ESP32), #16 (humitat del menjador). Mentre no arribin, surten amb el distintiu `PENDENT`.
 
 Font: PDF del TR (51 pàg.). Pàgina = número imprès = pàgina del PDF.
 Recalcul independent: `tools/recalcul.py`. **Totes les xifres físiques quadren** (v = 7.574,16 m/s · h = 572,48 km · finestres 749,7 s i 491,6 s · Δv ideal 8.226,6 m/s · m₀/m_f = 24,05 · 2,37 kg). Els problemes són de coherència interna i de concepte.
 
-Cap d'aquests punts s'ha arreglat pel meu compte. A la presentació sortiran amb un distintiu `PENDENT` fins que es resolguin.
+
 
 ## A · Les 12 de la llista adjunta (totes confirmades al PDF)
 
