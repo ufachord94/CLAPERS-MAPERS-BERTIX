@@ -43,10 +43,10 @@
     const er = R * k, dfs = el('defs', {}, strip), cp = el('clipPath', { id: 's06-clip' }, dfs), cc = el('clipPath', { id: 's06-disc' }, dfs);
     el('rect', { x: 0, y: 0, width: W, height: 120 }, cp); el('circle', { cx: 0, cy: y, r: er }, cc);
     el('image', { 'clip-path': 'url(#s06-disc)', href: (document.getElementById('img-earth') || {}).src || '', x: -er * 1.075, y: y - er * 1.075, width: 2.15 * er, height: 2.15 * er }, el('g', { 'clip-path': 'url(#s06-clip)' }, strip));
-    el('text', { x: 14, y: y + 50, fill: '#FFFFFF', 'font-size': 22, 'font-family': 'JetBrains Mono', 'paint-order': 'stroke', stroke: 'rgba(5,7,13,.8)', 'stroke-width': 5 }, strip, 'Terra');
+    el('text', { x: 14, y: y + 50, fill: '#FFFFFF', 'font-size': 22, 'font-family': 'Sora', 'paint-order': 'stroke', stroke: 'rgba(5,7,13,.8)', 'stroke-width': 5 }, strip, 'Terra');
     [[rL, ACC, `${fmt(val('altitud'), 1)} km`, 'start'], [rG, INK, `${fmt(val('ref_geo'))} km`, 'end']].forEach(([r, c, t, a]) => {
       el('circle', { cx: r * k, cy: y, r: 11, fill: c }, strip);
-      el('text', { x: r * k + (a === 'start' ? 18 : -18), y: y - 26, 'text-anchor': a, fill: c === ACC ? ACC_T : INK, 'font-size': 24, 'font-family': 'JetBrains Mono' }, strip, t);
+      el('text', { x: r * k + (a === 'start' ? 18 : -18), y: y - 26, 'text-anchor': a, fill: c === ACC ? ACC_T : INK, 'font-size': 24, 'font-family': 'Sora' }, strip, t);
     });
     el('text', { x: W / 2, y: y + 50, 'text-anchor': 'middle', fill: INK2, 'font-size': 22, 'font-family': 'Sora' }, strip, 'Altituds dibuixades a escala, des del centre de la Terra');
   }
@@ -66,7 +66,7 @@
     const targets = [{ x: 560 + 90, ok: true }, { x: 930 + 90, ok: false }, { x: 1300 + 90, ok: true }];
     let raf = null, start = 0;
     const pk = el('circle', { r: 11, fill: ACC, opacity: 0, cx: 330, cy: 270 }, g), rp = el('circle', { r: 11, fill: INK, opacity: 0, cx: 330, cy: 270 }, g);
-    const nope = el('text', { 'text-anchor': 'middle', fill: KO, 'font-size': 22, 'font-family': 'JetBrains Mono', opacity: 0 }, g, 'sense resposta');
+    const nope = el('text', { 'text-anchor': 'middle', fill: KO, 'font-size': 22, 'font-family': 'Sora', opacity: 0 }, g, 'sense resposta');
     function frame(t) {
       if (!s10.classList.contains('is-active')) { raf = null; return; }
       if (!start) start = t;
@@ -85,13 +85,13 @@
   // ================= 12 · Resultats dels sensors =================
   function hbars(svg, title, rows, max, unit, d = 0, y0 = 0, x0 = 170) {
     const w = 450 - x0;
-    el('text', { x: 0, y: y0 + 24, fill: INK2, 'font-size': 22, 'font-family': 'JetBrains Mono' }, svg, title);
+    el('text', { x: 0, y: y0 + 24, fill: INK2, 'font-size': 22, 'font-family': 'Sora' }, svg, title);
     rows.forEach((r, i) => {
       const y = y0 + 50 + i * 58;
       el('text', { x: 0, y: y + 30, fill: INK, 'font-size': 24, 'font-family': 'Sora' }, svg, r.label);
       el('rect', { x: x0, y: y + 6, width: Math.max(2, r.v / max * w), height: 34, fill: r.pend ? 'url(#hatch)' : BAR, rx: 3 }, svg);
-      const t = el('text', { x: x0 + r.v / max * w + 12, y: y + 31, fill: INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, svg, fmt(r.v, d) + unit);
-      if (r.pend) { t.setAttribute('fill', PEND); el('text', { x: x0 + r.v / max * w + 12, y: y + 56, fill: PEND, 'font-size': 17, 'font-family': 'JetBrains Mono', 'font-weight': 700 }, svg, r.pend); }
+      const t = el('text', { x: x0 + r.v / max * w + 12, y: y + 31, fill: INK, 'font-size': 24, 'font-family': 'Sora', 'font-weight': 500 }, svg, fmt(r.v, d) + unit);
+      if (r.pend) { t.setAttribute('fill', PEND); el('text', { x: x0 + r.v / max * w + 12, y: y + 56, fill: PEND, 'font-size': 17, 'font-family': 'Sora', 'font-weight': 700 }, svg, r.pend); }
     });
   }
   function defs(svg) {
@@ -109,15 +109,15 @@
     defs(pr);
     const lo = 950, hi = 1160, yS = (v) => 420 - (v - lo) / (hi - lo) * 360, x = 250;
     el('line', { x1: x, y1: yS(lo), x2: x, y2: yS(hi), stroke: RULE, 'stroke-width': 2 }, pr);
-    [1000, 1050, 1150].forEach(v => el('text', { x: x - 16, y: yS(v) + 7, 'text-anchor': 'end', fill: INK2, 'font-size': 18, 'font-family': 'JetBrains Mono' }, pr, fmt(v)));
+    [1000, 1050, 1150].forEach(v => el('text', { x: x - 16, y: yS(v) + 7, 'text-anchor': 'end', fill: INK2, 'font-size': 18, 'font-family': 'Sora' }, pr, fmt(v)));
     const lim = val('bme_max');
     el('line', { x1: 60, y1: yS(lim), x2: 500, y2: yS(lim), stroke: KO, 'stroke-width': 2, 'stroke-dasharray': '8 6' }, pr);
-    el('text', { x: 500, y: yS(lim) + 28, 'text-anchor': 'end', fill: KO, 'font-size': 19, 'font-family': 'JetBrains Mono' }, pr, `límit del sensor: ${fmt(lim)} hPa`);
+    el('text', { x: 500, y: yS(lim) + 28, 'text-anchor': 'end', fill: KO, 'font-size': 19, 'font-family': 'Sora' }, pr, `límit del sensor: ${fmt(lim)} hPa`);
     const pts = [{ v: val('pressio_repos'), t: 'En repòs' }, { v: val('pressio_bufant'), t: 'Bufant', pend: true }];
     el('line', { x1: x, y1: yS(pts[0].v), x2: x, y2: yS(pts[1].v), stroke: BAR, 'stroke-width': 3 }, pr);
     pts.forEach(p => {
       el('circle', { cx: x, cy: yS(p.v), r: 12, fill: p.pend ? 'url(#hatch)' : BAR, stroke: p.pend ? PEND : 'none', 'stroke-width': 2 }, pr);
-      el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? PEND : INK, 'font-size': 24, 'font-family': 'JetBrains Mono', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
+      el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? PEND : INK, 'font-size': 24, 'font-family': 'Sora', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
       el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Sora' }, pr, p.t + (p.pend ? ' · PENDENT #2' : ''));
     });
   }
@@ -140,18 +140,18 @@
     arc(a, 'rgba(255,106,19,.45)', 8); arc(a10, ACC, 8);
     const [sx, sy] = P(Rp, 0), [hx, hy] = P(rp, a);
     el('line', { x1: sx - 330, y1: sy, x2: sx + 330, y2: sy, stroke: '#A6AEBB', 'stroke-width': 1.5, 'stroke-dasharray': '6 6' }, w);
-    el('text', { x: sx - 330, y: sy - 14, fill: '#A6AEBB', 'font-size': 20, 'font-family': 'JetBrains Mono' }, w, 'horitzó');
+    el('text', { x: sx - 330, y: sy - 14, fill: '#A6AEBB', 'font-size': 20, 'font-family': 'Sora' }, w, 'horitzó');
     el('path', { d: `M${cx} ${cy} L${sx} ${sy} L${hx} ${hy} Z`, fill: 'rgba(232,230,225,.05)', stroke: '#E8E6E1', 'stroke-width': 2 }, w);
     el('path', { d: `M${sx + 22} ${sy} V${sy + 22} H${sx}`, fill: 'none', stroke: '#E8E6E1', 'stroke-width': 1.5 }, w);
     const [ax1, ay1] = P(70, 0), [ax2, ay2] = P(70, a);
     el('path', { d: `M${ax1} ${ay1} A70 70 0 0 1 ${ax2} ${ay2}`, fill: 'none', stroke: ACC, 'stroke-width': 2 }, w);
-    el('text', { x: cx + 70, y: cy - 150, fill: ACC, 'font-size': 24, 'font-family': 'JetBrains Mono' }, w, `α = ${fmt(val('alpha_horitzo'), 2)}°`);
+    el('text', { x: cx + 70, y: cy - 150, fill: ACC, 'font-size': 24, 'font-family': 'Sora' }, w, `α = ${fmt(val('alpha_horitzo'), 2)}°`);
     el('circle', { cx: sx, cy: sy, r: 10, fill: '#E8E6E1' }, w);
     el('text', { x: sx - 16, y: sy + 40, 'text-anchor': 'end', fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Sora' }, w, 'Estació a Catalunya');
     el('circle', { cx: hx, cy: hy, r: 10, fill: ACC }, w);
     el('text', { x: hx + 16, y: hy - 16, fill: '#E8E6E1', 'font-size': 22, 'font-family': 'Sora' }, w, 'satèl·lit a l\'horitzó');
-    el('text', { x: cx - 16, y: cy - 12, 'text-anchor': 'end', fill: '#A6AEBB', 'font-size': 20, 'font-family': 'JetBrains Mono' }, w, 'centre de la Terra');
-    el('text', { x: cx, y: cy - rp - 22, 'text-anchor': 'middle', fill: ACC, 'font-size': 22, 'font-family': 'JetBrains Mono' }, w, 'arc visible: 2α');
+    el('text', { x: cx - 16, y: cy - 12, 'text-anchor': 'end', fill: '#A6AEBB', 'font-size': 20, 'font-family': 'Sora' }, w, 'centre de la Terra');
+    el('text', { x: cx, y: cy - rp - 22, 'text-anchor': 'middle', fill: ACC, 'font-size': 22, 'font-family': 'Sora' }, w, 'arc visible: 2α');
     $('#s14-w0').textContent = dur(val('finestra_0'));
     $('#s14-w10').textContent = dur(val('finestra_10'));
   }

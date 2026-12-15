@@ -64,7 +64,7 @@
     const Rp = R * k, rp = r * k;
 
     // Anells de referència visibles
-    g.font = '400 18px "JetBrains Mono"'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.font = '400 18px "Sora"'; g.textAlign = 'left'; g.textBaseline = 'middle';
     REFS.forEach(ref => {
       if (ref.cls === 'mis' && Math.abs(ref.h - h) < 1) return;
       const rr = (R + ref.h * 1e3) * k;
@@ -84,7 +84,7 @@
     const img = document.getElementById('img-earth');
     if (img && img.complete && img.naturalWidth) { g.save(); g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.clip(); const e = Rp * 1.075; g.drawImage(img, cx - e, cy - e, 2 * e, 2 * e); g.restore(); }
     else { g.fillStyle = '#1B2A44'; g.beginPath(); g.arc(cx, cy, Rp, 0, Math.PI * 2); g.fill(); }
-    if (Rp > 30) { g.font = '500 18px "JetBrains Mono"'; const t = 'Terra · R = ' + fmt(R / 1e3, 0) + ' km', tw = g.measureText(t).width;
+    if (Rp > 30) { g.font = '500 18px "Sora"'; const t = 'Terra · R = ' + fmt(R / 1e3, 0) + ' km', tw = g.measureText(t).width;
       g.fillStyle = 'rgba(5,7,13,.72)'; g.fillRect(cx - tw / 2 - 10, cy - 15, tw + 20, 30); g.fillStyle = '#EEECE6'; g.textAlign = 'center'; g.fillText(t, cx, cy); }
 
     // Òrbita actual
@@ -112,7 +112,7 @@
     const bl = nice * 1e3 * k;
     g.strokeStyle = '#A6AEBB'; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(16, H - 22); g.lineTo(16 + bl, H - 22); g.moveTo(16, H - 28); g.lineTo(16, H - 16); g.moveTo(16 + bl, H - 28); g.lineTo(16 + bl, H - 16); g.stroke();
-    g.fillStyle = '#A6AEBB'; g.font = '400 18px "JetBrains Mono"'; g.textAlign = 'left';
+    g.fillStyle = '#A6AEBB'; g.font = '400 18px "Sora"'; g.textAlign = 'left';
     g.fillText(fmt(nice, 0) + ' km', 24 + bl, H - 22);
   }
 

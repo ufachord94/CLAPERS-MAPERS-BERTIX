@@ -35,12 +35,12 @@
       skyX += (skyTarget - skyX) * .045;
       for (const s of stars) {
         const x = ((s.x - skyX * s.z - t * .006 * s.z) % W + W) % W;
-        const a = live ? s.b * (.55 + .45 * Math.sin(t / 1000 * s.sp + s.ph)) : s.b;
+        const a = (live ? s.b * (.8 + .2 * Math.sin(t / 1000 * s.sp * .5 + s.ph)) : s.b) * .7;
         g.globalAlpha = a; g.fillStyle = s.z > .8 ? '#FFF4E6' : '#DCE6FF';
         g.beginPath(); g.arc(x, s.y, .5 + s.z * 1.3, 0, 6.283); g.fill();
       }
       if (live) {
-        if (!shoot && t > nextShoot) shoot = { x: 200 + Math.random() * 1400, y: 60 + Math.random() * 300, t0: t };
+        if (false && !shoot && t > nextShoot) shoot = { x: 200 + Math.random() * 1400, y: 60 + Math.random() * 300, t0: t };
         if (shoot) {
           const k = (t - shoot.t0) / 900, x = shoot.x + k * 520, y = shoot.y + k * 170;
           const grd = g.createLinearGradient(x - 160, y - 52, x, y);

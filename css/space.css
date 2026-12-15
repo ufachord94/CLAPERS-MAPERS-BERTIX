@@ -268,3 +268,45 @@ html[data-mode=print] .slide.is-active .headline .w{animation:none}
 .s09 .print-giant{top:350px}.s09 .slicer{top:350px}.s09 .mass-bar{top:690px}
 .s17 .can17{top:300px;height:720px}
 .s17 .missing{top:300px}.s17 .missing li{height:176px}
+
+/* ====================================================================
+   Pas professional: sobrietat editorial
+   ==================================================================== */
+.stage{background-image:linear-gradient(rgba(5,7,13,.35),rgba(5,7,13,.35)),url(../assets/img/estrelles.jpg)}
+/* capçalera i peu en Sora, sense aspecte de terminal */
+.chrome{font:400 20px var(--sans);letter-spacing:.02em;text-transform:none;gap:18px}
+.chrome .mission{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:18px}
+.chrome .phase::before{animation:none;box-shadow:none;width:6px;height:6px;margin-right:10px;vertical-align:3px}
+.chrome .clock{font:400 20px var(--sans);font-variant-numeric:tabular-nums;border:0;background:none;padding:0;color:var(--ink-2)}
+.foot{font:300 17px var(--sans);letter-spacing:.01em}
+.foot .num{font-weight:400;font-variant-numeric:tabular-nums}
+.photo-tag,.photo-credit{font:300 16px var(--sans);background:none;border:0;padding:0;color:var(--ink-2)}
+/* xifres: Sora amb xifres tabulars; mono només per a codi, trames i adreces */
+.mono{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.s11 .row .val,.s13 .kv b,.s13 .alt b,.s14 .wp-row b,.s15 .dv-row b,.s15 .mc b,.s16 .bg-l,.s16 .bg-lim span,.s16 .bg-axis span,.s16 .bg-tot span,
+.s09 .mb-seg b,.s09 .mb-title,.s02 .u span,.s01 .vote .hand,.s13 .ticks,.s14 .wp-row small,.s11 .row .lab small,.s07 .mod-t,.s08 figcaption span,
+.s10 .bus-t,.s11 .status,.s13 .note,.s18 .vote-result,.verdict-later,.s17 .ref figcaption,.s05 .aside figcaption,.s01 .can-card figcaption,.kicker{
+  font-family:var(--sans);font-variant-numeric:tabular-nums}
+.s11 .row .val{font-weight:300;letter-spacing:-.03em}
+.s13 .kv b,.s14 .wp-row b,.s15 .dv-row b{font-weight:400}
+.s13 .alt b,.s14 .wp-row.hero b{font-weight:600}
+.kicker{font-weight:600;font-size:20px;letter-spacing:.14em}
+/* etiquetes sòbries (sense ratlles) */
+.pendent{background:none;color:#F2C94C;border:1px solid rgba(242,201,76,.7);font:600 15px var(--sans);letter-spacing:.08em;padding:5px 10px}
+.simulat{background:none;color:#FF8F8F;border-color:rgba(255,143,143,.7)}
+.is-pendent{background:none;box-shadow:none;color:#F2C94C;text-decoration:underline dotted 2px;text-underline-offset:6px}
+.dark .is-pendent{color:#F2C94C}
+/* menys efectes */
+.grid-bg{display:none}
+.headline{text-shadow:none}
+.slide.is-active .headline .w{animation:none}
+.slide.is-active .head,.slide.is-active .console-head{animation:rise .7s var(--ease) both}
+.slide{transform:scale(1.012)}
+.slide.is-active .mc b,.slide.is-active .giant b{animation:none}
+.s06 .giant b,.s09 .mb-seg.net,.s15 .mc-bar.fuel,.s04 .traj.t3,.s04 .ball,.s10 .bus.sda{text-shadow:none;box-shadow:none;filter:none}
+.check.yes .box,.check.no .box{box-shadow:none}
+.mtrack b{box-shadow:none}
+.mtrack i{background:var(--accent)}
+.s01 .can-card{box-shadow:0 30px 70px rgba(0,0,0,.55);border-color:rgba(255,255,255,.12)}
+.s11 .dead,.s12 .imu-dead{border-width:1px}
+.s12 .imu-dead{border-radius:12px;background:rgba(255,122,122,.06)}
