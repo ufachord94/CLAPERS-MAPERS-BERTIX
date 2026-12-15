@@ -694,6 +694,274 @@
    "context": "Massa màxima 1U (fins a 2,0 kg segons llançador)",
    "pagina_TR": 50,
    "estat": "verificat"
+  },
+  {
+   "id": "v_leo_aprox",
+   "valor": 7.8,
+   "unitat": "km/s",
+   "context": "Velocitat orbital aproximada en LEO",
+   "pagina_TR": 7,
+   "estat": "verificat"
+  },
+  {
+   "id": "leo_min",
+   "valor": 160,
+   "unitat": "km",
+   "context": "Límit inferior LEO (text)",
+   "pagina_TR": 16,
+   "estat": "verificat"
+  },
+  {
+   "id": "leo_max",
+   "valor": 2000,
+   "unitat": "km",
+   "context": "Límit superior LEO / inferior MEO",
+   "pagina_TR": 16,
+   "estat": "verificat"
+  },
+  {
+   "id": "geo_r",
+   "valor": 42164,
+   "unitat": "km",
+   "context": "Radi GEO des del centre de la Terra",
+   "pagina_TR": 15,
+   "estat": "verificat"
+  },
+  {
+   "id": "geo_T_text",
+   "valor": "23 h 56 min",
+   "unitat": "",
+   "context": "Període GEO recalculat (dia sideri)",
+   "pagina_TR": 17,
+   "estat": "recalculat"
+  },
+  {
+   "id": "kepler_K",
+   "valor": 9.910923039239949e-14,
+   "unitat": "s²/m³",
+   "context": "K = 4π²/GM",
+   "pagina_TR": 15,
+   "estat": "recalculat"
+  },
+  {
+   "id": "distancia_TR",
+   "valor": 2700,
+   "unitat": "km",
+   "context": "'antenes capaces de comunicar-se a més de 2.700 km'",
+   "pagina_TR": 41,
+   "estat": "verificat"
+  },
+  {
+   "id": "vots_hipotesi_prototip",
+   "valor": "confirmada",
+   "unitat": "",
+   "context": "Es pot fer un prototip funcional a terra",
+   "pagina_TR": 41,
+   "estat": "verificat"
+  },
+  {
+   "id": "cubesat_any_text",
+   "valor": "1999",
+   "unitat": "",
+   "context": "Any de creació de l'estàndard (text, sense separador de milers)",
+   "pagina_TR": 50,
+   "estat": "verificat"
+  },
+  {
+   "id": "frac_carrega",
+   "valor": 4.158004158004158,
+   "unitat": "%",
+   "context": "1 / 24,05 de la massa inicial arriba a l'òrbita",
+   "pagina_TR": 39,
+   "estat": "recalculat"
+  },
+  {
+   "id": "massa_combustible_g",
+   "valor": 2370,
+   "unitat": "g",
+   "context": "2,37 kg en grams per a la comparació a escala",
+   "pagina_TR": 40,
+   "estat": "recalculat"
+  },
+  {
+   "id": "cos_alpha",
+   "valor": 0.917551925089396,
+   "unitat": "",
+   "context": "cos α = R/r",
+   "pagina_TR": 36,
+   "estat": "recalculat"
+  },
+  {
+   "id": "exponent_tsiolkovski",
+   "valor": 3.179988026471207,
+   "unitat": "",
+   "context": "Δv/(Isp·g0)",
+   "pagina_TR": 39,
+   "estat": "recalculat"
+  },
+  {
+   "id": "massa_vol_kg",
+   "valor": 0.103,
+   "unitat": "kg",
+   "context": "",
+   "pagina_TR": 40,
+   "estat": "verificat"
+  },
+  {
+   "id": "cost_abstract",
+   "valor": 47.62,
+   "unitat": "€",
+   "context": "Xifra errònia de l'abstract",
+   "pagina_TR": 2,
+   "estat": "verificat",
+   "nota": "Incoherència #1: només es cita per explicar l'error"
+  },
+  {
+   "id": "bme_min",
+   "valor": 300,
+   "unitat": "hPa",
+   "context": "Abast mínim del BME280",
+   "pagina_TR": null,
+   "estat": "extern",
+   "nota": "Full de dades de Bosch"
+  },
+  {
+   "id": "bme_max",
+   "valor": 1100,
+   "unitat": "hPa",
+   "context": "Abast màxim del BME280",
+   "pagina_TR": null,
+   "estat": "extern",
+   "nota": "Full de dades de Bosch"
+  },
+  {
+   "id": "rot_terra",
+   "valor": 349,
+   "unitat": "m/s",
+   "context": "Velocitat de rotació de la Terra a 41,4° N (465,1·cos φ)",
+   "pagina_TR": null,
+   "estat": "extern",
+   "nota": "Càlcul propi, no surt al TR"
+  },
+  {
+   "id": "pla_densitat",
+   "valor": 1.31,
+   "unitat": "g/cm³",
+   "context": "",
+   "pagina_TR": 23,
+   "estat": "verificat"
+  },
+  {
+   "id": "filament_m",
+   "valor": 29.61,
+   "unitat": "m",
+   "context": "",
+   "pagina_TR": 24,
+   "estat": "verificat"
+  },
+  {
+   "id": "pla_flux",
+   "valor": 0.98,
+   "unitat": "",
+   "context": "Ràtio de flux",
+   "pagina_TR": 24,
+   "estat": "verificat"
+  },
+  {
+   "id": "pla_vol",
+   "valor": 15,
+   "unitat": "mm³/s",
+   "context": "Velocitat volumètrica màxima",
+   "pagina_TR": 24,
+   "estat": "verificat"
+  },
+  {
+   "id": "pla_preu",
+   "valor": 22,
+   "unitat": "€/kg",
+   "context": "",
+   "pagina_TR": 45,
+   "estat": "verificat"
+  },
+  {
+   "id": "pla_diametre",
+   "valor": 1.75,
+   "unitat": "mm",
+   "context": "",
+   "pagina_TR": 23,
+   "estat": "verificat"
+  },
+  {
+   "id": "ex500_r",
+   "valor": 6871,
+   "unitat": "km",
+   "context": "",
+   "pagina_TR": 12,
+   "estat": "verificat"
+  },
+  {
+   "id": "ex500_h",
+   "valor": 500,
+   "unitat": "km",
+   "context": "Altitud de l'exemple teòric",
+   "pagina_TR": 12,
+   "estat": "verificat"
+  },
+  {
+   "id": "finestra_0_min",
+   "valor": 12.5,
+   "unitat": "min",
+   "context": "750 s",
+   "pagina_TR": 37,
+   "estat": "recalculat"
+  },
+  {
+   "id": "gemini_f13",
+   "valor": "14-10-2026",
+   "unitat": "",
+   "context": "Data de la fig. 13",
+   "pagina_TR": 14,
+   "estat": "verificat"
+  },
+  {
+   "id": "gemini_f22",
+   "valor": "12-11-2026",
+   "unitat": "",
+   "context": "Data de la fig. 22",
+   "pagina_TR": 28,
+   "estat": "verificat"
+  },
+  {
+   "id": "gemini_f24",
+   "valor": "16-11-2026",
+   "unitat": "",
+   "context": "Data de la fig. 24",
+   "pagina_TR": 30,
+   "estat": "verificat"
+  },
+  {
+   "id": "dia_s",
+   "valor": 86400,
+   "unitat": "s",
+   "context": "Durada d'un dia",
+   "pagina_TR": 34,
+   "estat": "verificat"
+  },
+  {
+   "id": "blocs_combustible",
+   "valor": 23,
+   "unitat": "",
+   "context": "Blocs de combustible (part entera de 23,05)",
+   "pagina_TR": 39,
+   "estat": "recalculat"
+  },
+  {
+   "id": "blocs_total",
+   "valor": 24,
+   "unitat": "",
+   "context": "Blocs totals (part entera de 24,05)",
+   "pagina_TR": 39,
+   "estat": "recalculat"
   }
  ]
 }

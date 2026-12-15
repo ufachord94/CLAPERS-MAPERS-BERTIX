@@ -125,7 +125,7 @@
   window.CANSAT.onSlide((s) => {
     const on = s.classList.contains('s13');
     if (on && !running) { running = true; last = 0; requestAnimationFrame(loop); requestAnimationFrame(draw); }
-    if (!on) running = false;
+    if (!on && window.CANSAT.mode !== 'lectura') running = false;
   });
 
   // ---------- Controls ----------

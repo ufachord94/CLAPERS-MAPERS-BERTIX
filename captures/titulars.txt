@@ -1,0 +1,18 @@
+1. Es pot fer un satèl·lit amb menys de 50 €?
+2. Des de 1999, els CubeSats porten l'espai de les agències a les universitats
+3. La meva hipòtesi: podré construir el prototip, però no un que sobrevisqui a l'espai
+4. Un satèl·lit no flota: cau sense parar, però tan ràpid que mai toca terra
+5. La gravetat fa de força centrípeta: la velocitat només depèn de l'altura
+6. Com més amunt, més lent: de 96 minuts per volta a un dia sencer
+7. Un satèl·lit és una plataforma que manté viva una càrrega útil
+8. Un cub de 6 peces era massa complex: el vaig redissenyar com una llauna de 2
+9. 14 h 48 min d'impressió per a un xassís de només 55,20 g
+10. Tres sensors i un cervell es parlen per un sol parell de cables
+11. En directe: el satèl·lit mesura aquesta sala dues vegades per segon
+12. Els sensors ambiental i de llum responen; la IMU es va cremar en soldar-la
+13. A 572,4 km faria 15 voltes al dia a 7,57 km/s
+14. Des de Catalunya l'escoltaríem 5–8 minuts per passada, 12,5 com a màxim
+15. Per pujar-hi 103 g calen, com a mínim, 2,37 kg de combustible
+16. Tot el prototip ha costat 48,46 €: 1,54 € per sota del límit
+17. Li falten energia, ràdio, blindatge i un material que aguanti més de 45 °C
+18. No es pot anar a l'espai amb 50 €, però sí entendre com s'hi va

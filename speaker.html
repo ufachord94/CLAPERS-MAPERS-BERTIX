@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>CANSAT-50 · Vista d'orador</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--bg:#0B0E14;--ink:#E8E6E1;--ink2:#A6AEBB;--rule:#232A36;--acc:#FF6A13;--ok:#3DD68C;--ko:#FF7A7A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",sans-serif;height:100vh;display:grid;
+  grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr auto;gap:18px;padding:18px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:28px;font-family:"JetBrains Mono";font-variant-numeric:tabular-nums}
+.timer{font-size:44px;font-weight:500}
+.target{font-size:20px;color:var(--ink2)}
+.delta{font-size:22px;padding:4px 10px;border-radius:6px}
+.delta.ok{color:var(--ok)} .delta.late{color:var(--ko)}
+.where{margin-left:auto;font-size:22px;color:var(--ink2)}
+.where b{color:var(--ink);font-size:30px}
+button{font:500 18px "Space Grotesk";background:none;color:var(--ink);border:1px solid var(--ink2);border-radius:8px;padding:10px 16px;cursor:pointer}
+.frame{position:relative;background:#000;border:1px solid var(--rule);border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+.frame iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.frame span{position:absolute;left:10px;top:8px;font:500 14px "JetBrains Mono";background:rgba(0,0,0,.7);padding:3px 8px;border-radius:4px;z-index:2}
+.col{display:flex;flex-direction:column;gap:18px;min-height:0}
+.notes{flex:1;overflow:auto;border-top:1px solid var(--rule);padding-top:14px}
+.gest{font:500 18px "JetBrains Mono";color:var(--acc);margin-bottom:14px;line-height:1.4}
+.notes ol{padding-left:26px;font-size:26px;line-height:1.38;display:flex;flex-direction:column;gap:12px}
+.step{font:500 16px "JetBrains Mono";color:var(--ink2)}
+footer{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink2)}
+.bar{flex:1;height:8px;background:var(--rule);border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <span class="timer" id="timer">00:00</span>
+  <button id="t-start">Inicia / pausa</button><button id="t-reset">Reinicia</button>
+  <span class="target" id="target"></span><span class="delta" id="delta"></span>
+  <span class="where" id="where"></span>
+</header>
+<div class="col">
+  <div class="frame" id="f-cur"><span>ARA</span><iframe id="cur" title="Pantalla actual"></iframe></div>
+</div>
+<div class="col">
+  <div class="frame" id="f-next"><span>SEGÜENT</span><iframe id="nxt" title="Pantalla següent"></iframe></div>
+  <div class="notes"><p class="step" id="step"></p><p class="gest" id="gest"></p><ol id="notes"></ol></div>
+</div>
+<footer><span>Temps objectiu</span><div class="bar" id="bar"><i id="bar-i"></i><b id="bar-b"></b></div><span id="tot"></span>
+  <span>· ← → avancen · A annex · espai inicia el cronòmetre si està aturat</span></footer>
+<script src="js/notes.js"></script>
+<script>
+(function(){
+  'use strict';
+  const chan = new BroadcastChannel('cansat50');
+  // Temps objectiu per pantalla (s), del guió
+  const TIME = {1:40,2:35,3:25,4:50,5:50,6:40,7:40,8:40,9:35,10:45,11:80,12:45,13:55,14:40,15:40,16:35,17:45,18:35};
+  const TOTAL = Object.values(TIME).reduce((a,b)=>a+b,0);
+  const mmss = s => `${s<0?'-':''}${String(Math.floor(Math.abs(s)/60)).padStart(2,'0')}:${String(Math.floor(Math.abs(s)%60)).padStart(2,'0')}`;
+  let running=false, t0=0, acc=0, cur={n:1};
+  const el = id => document.getElementById(id);
+  const elapsed = () => acc + (running ? (performance.now()-t0)/1000 : 0);
+  el('t-start').onclick = () => { if(running){acc=elapsed();running=false;} else {t0=performance.now();running=true;} };
+  el('t-reset').onclick = () => { acc=0; t0=performance.now(); };
+  el('tot').textContent = 'total ' + mmss(TOTAL);
+
+  // Miniatures: dues còpies de la presentació en mode preview
+  const cf = el('cur'), nf = el('nxt');
+  cf.src = 'index.html?mode=preview#1'; nf.src = 'index.html?mode=preview#2';
+  function fit(){ [['f-cur',cf],['f-next',nf]].forEach(([f,i])=>{ i.style.transform=`scale(${el(f).clientWidth/1920})`; }); }
+  addEventListener('resize', fit); fit();
+  const goFrame = (ifr, ref, step) => { try { ifr.contentWindow.CANSAT.goTo(ref.a ? {a:ref.a, step} : {n:ref.n, step}); } catch(_) { setTimeout(()=>goFrame(ifr,ref,step),300); } };
+
+  function render(s){
+    cur = s;
+    if (s.n){
+      const N = window.NOTES[s.n] || {t:[]};
+      el('where').innerHTML = `<b>${String(s.n).padStart(2,'0')}</b> / 18 · objectiu ${TIME[s.n]} s`;
+      el('gest').textContent = N.gest || '';
+      el('notes').innerHTML = N.t.map(x=>`<li>${x}</li>`).join('');
+      const before = Object.entries(TIME).filter(([k])=>+k<s.n).reduce((a,[,v])=>a+v,0);
+      el('target').textContent = `aquí hauries de portar ${mmss(before)}`;
+      el('bar-b').style.left = (before/TOTAL*100)+'%';
+      el('target').dataset.before = before;
+      goFrame(cf, s, s.step);
+      if (s.step < s.steps) goFrame(nf, s, s.step+1); else goFrame(nf, {n: Math.min(18, s.n+1)}, 0);
+    } else {
+      el('where').innerHTML = `<b>A${s.a}</b> · annex`;
+      el('gest').textContent = 'Annex per respondre preguntes. Tecla A per tornar.';
+      el('notes').innerHTML = '';
+      goFrame(cf, s, 'all'); goFrame(nf, {a: s.a+1}, 'all');
+    }
+    el('step').textContent = s.steps ? `Pas ${s.step} de ${s.steps}` : '';
+  }
+  chan.onmessage = ({data}) => { if (data.type==='state') render(data); };
+  chan.postMessage({type:'hello'});
+  addEventListener('keydown', ev => {
+    const k = ev.key;
+    if (['ArrowRight','PageDown',' '].includes(k)) { if(k===' ' && !running){ el('t-start').click(); } chan.postMessage({type:'cmd',cmd:'next'}); ev.preventDefault(); }
+    else if (['ArrowLeft','PageUp'].includes(k)) chan.postMessage({type:'cmd',cmd:'prev'});
+    else if (k==='a'||k==='A') chan.postMessage({type:'cmd',cmd:'annex'});
+  });
+  setInterval(()=>{
+    const e = elapsed(); el('timer').textContent = mmss(e);
+    el('bar-i').style.width = Math.min(100, e/TOTAL*100)+'%';
+    const b = +(el('target').dataset.before||0), d = e - b;
+    el('delta').textContent = (d>0?'+':'') + Math.round(d) + ' s';
+    el('delta').className = 'delta ' + (d>15?'late':'ok');
+  }, 250);
+})();
+</script>
+</body>
+</html>

@@ -161,7 +161,17 @@
   if (!('serial' in navigator)) $('tm-connect').title = 'Web Serial només funciona a Chrome o Edge, amb localhost o https';
 
   // Redibuixa en entrar a la pantalla (els canvas tenen mida només quan són visibles)
-  window.CANSAT.onSlide((s) => { if (s.classList.contains('s11')) requestAnimationFrame(render); });
+  window.CANSAT.onSlide((s, why) => {
+    if (!s.classList.contains('s11')) return;
+    requestAnimationFrame(render);
+    if (why === 'lectura' && mode === 'idle') replay();     // a la versió per llegir, reprodueix la gravació sola
+  });
+  // PDF (mode print): mostra l'estat als 76 s de la gravació SIMULADA, marcada com a tal
+  if (window.CANSAT.mode === 'print' && window.TELEMETRIA_SIMULAT) {
+    window.TELEMETRIA_SIMULAT.split(/\r?\n/).filter(Boolean).slice(0, 153).forEach(onLine);
+    $('tm-simulat').hidden = false; status('replay', 'Gravació simulada · 2 Hz');
+    requestAnimationFrame(render);
+  }
   // Exposat per a les proves amb Playwright
   window.CANSAT_TM = { onLine, render, replay, buf };
 })();

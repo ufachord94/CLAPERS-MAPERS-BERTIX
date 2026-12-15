@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ca" data-mode="lectura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CANSAT-50 · Versió per llegir</title>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body class="lectura">
+<header class="read-head">
+  <p class="kicker">Treball de recerca · Pau Clapera Ruiz · 2n Batxillerat A · EMT</p>
+  <h1>Es pot fer un satèl·lit amb menys de 50&nbsp;€?</h1>
+  <p class="read-sub">Versió per llegir de la presentació. Fes scroll: la llauna puja cap a l'òrbita.</p>
+</header>
+<aside class="rail" aria-hidden="true"><div class="rail-track"><i class="rail-can"></i></div><span class="rail-alt" id="rail-alt">0 km</span></aside>
+<main class="read">
+<article class="chap" id="p1">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 01 · BRIEFING ===================== -->
+<section class="slide s01" data-n="1" data-phase="01 Briefing" data-clock="-600" data-time="40">
+  <img class="photo" src="assets/img/llauna.jpg" alt="El prototip CANSAT-50: un cilindre blanc imprès en PLA, amb finestres hexagonals i les lletres EMT gravades">
+  <svg class="orbit" viewBox="0 0 900 1080" aria-hidden="true">
+    <ellipse cx="455" cy="560" rx="380" ry="118" transform="rotate(-14 455 560)" pathLength="100"/>
+    <circle cx="798.7" cy="438.2" r="9"/>
+  </svg>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="left">
+    <p class="kicker">Treball de recerca · Defensa</p>
+    <h1 class="headline xl">Es pot fer un satèl·lit amb menys de <span data-v="pressupost_limit"></span>&nbsp;€?</h1>
+    <p class="sub">Aquesta llauna ho intenta.</p>
+    <div class="specs">
+      <div><b><span data-v="massa_prototip"></span>&nbsp;g</b><span>massa del prototip</span></div>
+      <div><b><span data-v="canSat_diametre"></span>×<span data-v="canSat_alcada"></span></b><span>mm, format CanSat</span></div>
+      <div><b>3</b><span>sensors i un ordinador de bord</span></div>
+    </div>
+    <div class="vote"><span>Qui creu que sí?</span><span class="hand mono" id="vote">— mans</span></div>
+  </div>
+  <p class="credits">Pau Clapera Ruiz · 2n Batxillerat A · EMT<br>Tutor: Pedro Muñoz</p>
+</section></div></div>
+  <p class="prose"><span class="pnum">01</span>Això és un satèl·lit. O això volia ser. La meva pregunta de recerca: es pot dissenyar i construir un satèl·lit amb menys de 50 euros? Abans de començar, aixequeu la mà: qui creu que sí que es pot? Al final de la presentació, tornarem a aquesta votació.</p>
+</article>
+<article class="chap" id="p2">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 02 · BRIEFING · CubeSats ===================== -->
+<section class="slide s02" data-n="2" data-phase="01 Briefing" data-clock="-570" data-time="35" data-source="Font: TR, annex D · fotografia: CubeSat.net (fig. 16 del TR)">
+  <div class="head"><h2 class="headline">Des de <span data-v="cubesat_any_text"></span>, els CubeSats porten l'espai de les agències a les universitats</h2></div>
+  <div class="timeline">
+    <div class="tl-axis"></div>
+    <div class="tl-item frag"><b class="mono" data-v="cubesat_any_text"></b><p>Cal Poly (Jordi Puig-Suari) i Stanford (Bob Twiggs) creen l'estàndard</p></div>
+    <div class="tl-item frag"><b class="mono">1U</b><p>Un cub de <span data-v="cubesat_costat"></span> cm d'aresta i <span data-v="cubesat_massa_max" data-d="2"></span>&nbsp;kg com a màxim</p></div>
+    <div class="tl-item frag"><b class="mono">nU</b><p>Les unitats s'apilen sense canviar el sistema de llançament</p></div>
+  </div>
+  <div class="units frag" aria-label="Formats CubeSat a escala: 1U, 2U, 3U i 6U">
+    <div class="u" style="--h:1"><i></i><span>1U</span></div>
+    <div class="u" style="--h:2"><i></i><i></i><span>2U</span></div>
+    <div class="u" style="--h:3"><i></i><i></i><i></i><span>3U</span></div>
+    <div class="u six" style="--h:3"><i></i><i></i><i></i><i></i><i></i><i></i><span>6U</span></div>
+  </div>
+  <figure class="photo-cube"><img src="assets/tr/fig16-xassis-cubesat-1u.png" alt="Xassís d'alumini d'un CubeSat 1U"><figcaption>Xassís d'un CubeSat 1U</figcaption></figure>
+</section></div></div>
+  <p class="prose"><span class="pnum">02</span>Fins fa poc, fer satèl·lits era cosa d&#x27;agències i de pressupostos milionaris. El 1999, Cal Poly i Stanford van crear el CubeSat: un cub de 10 centímetres. Com que la mida està estandarditzada, universitats i escoles poden posar satèl·lits en òrbita. Aquest és el meu punt de partida.</p>
+</article>
+<article class="chap" id="p3">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 03 · BRIEFING · Hipòtesi ===================== -->
+<section class="slide s03" data-n="3" data-phase="01 Briefing" data-clock="-540" data-time="25" data-source="Font: TR, introducció (p. 5)">
+  <div class="head"><h2 class="headline">La meva hipòtesi: podré construir el prototip, però no un que sobrevisqui a l'espai</h2></div>
+  <div class="checks">
+    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Prototip funcional</b><p>Mesura i transmet dades a terra</p></div></div>
+    <div class="check"><span class="box" aria-hidden="true"></span><div><b>Apte per a l'espai</b><p>Sobreviu al llançament, al buit i a la radiació</p></div></div>
+  </div>
+  <p class="verdict-later mono">Veredicte a la pantalla 18 →</p>
+</section></div></div>
+  <p class="prose"><span class="pnum">03</span>La meva hipòtesi tenia dues parts. Sí: podré construir un prototip que funcioni. No: no serà prou bo per sobreviure a l&#x27;espai. Aquestes caselles queden buides fins al final.</p>
+</article>
+<article class="chap" id="p4">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 04 · FÍSICA · Bala de canó ===================== -->
+<section class="slide s04" data-n="4" data-phase="02 Física de vol" data-clock="-480" data-time="50" data-source="Experiment mental de Newton, «A treatise of the system of the world» (1728) · TR 2.2.1">
+  <div class="head"><h2 class="headline">Un satèl·lit no flota: cau sense parar, però tan ràpid que mai toca terra</h2></div>
+  <svg class="cannon" viewBox="0 0 1000 760" aria-label="Quatre trajectòries de la bala de canó de Newton">
+    <defs><clipPath id="s04-out"><rect x="0" y="0" width="1000" height="760"/></clipPath></defs>
+    <circle class="earth" cx="500" cy="440" r="250"/>
+    <path class="mountain" d="M470 196 L500 150 L530 196 Z"/>
+    <rect class="gun" x="496" y="138" width="34" height="12" rx="3"/>
+    <path class="traj t1" pathLength="1" d="M528 144 Q 590 150 612 214"/>
+    <path class="traj t2" pathLength="1" d="M528 144 Q 700 150 728 330"/>
+    <circle class="traj t3" pathLength="1" cx="500" cy="440" r="296" transform="rotate(-90 500 440)"/>
+    <path class="traj t4" pathLength="1" d="M528 144 C 760 140 920 260 990 470"/>
+    <circle class="ball" r="9"/>
+  </svg>
+  <ol class="legend-direct">
+    <li class="frag" data-for="t1"><b>Lenta</b> cau a prop</li>
+    <li class="frag" data-for="t2"><b>Més ràpida</b> cau més lluny</li>
+    <li class="frag accent-li" data-for="t3"><b>≈ <span data-v="v_leo_aprox" data-d="1"></span>&nbsp;km/s</b> cau tan de pressa com la Terra es corba: òrbita</li>
+    <li class="frag" data-for="t4"><b>Massa ràpida</b> s'escapa</li>
+  </ol>
+</section></div></div>
+  <p class="prose"><span class="pnum">04</span>Per entendre un satèl·lit, Newton va imaginar un canó dalt d&#x27;una muntanya. Si dispara fluix, la bala cau a prop. Més fort, cau més lluny. A uns 7,8 km per segon, la bala cau tan de pressa com la Terra es corba: no toca mai terra. Això és una òrbita. Més ràpid encara, s&#x27;escapa. Un satèl·lit no flota: cau sense parar.</p>
+</article>
+<article class="chap" id="p5">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 05 · FÍSICA · F_g = F_c ===================== -->
+<section class="slide s05" data-n="5" data-phase="02 Física de vol" data-clock="-450" data-time="50" data-source="TR 2.2.2–2.2.3 · m: massa del satèl·lit · M: massa de la Terra · r: distància al centre de la Terra">
+  <div class="head"><h2 class="headline">La gravetat fa de força centrípeta: la velocitat només depèn de l'altura</h2></div>
+  <div class="eqs">
+    <div class="eq frag"><span class="eq-lab">Gravetat = centrípeta</span><div class="tex" data-tex="G\,\frac{M\,m}{r^{2}} \;=\; m\,\frac{v^{2}}{r}"></div></div>
+    <div class="eq frag"><span class="eq-lab">La massa del satèl·lit s'anul·la</span><div class="tex" data-tex="G\,\frac{M\,\cancel{m}}{r^{\cancel{2}}} \;=\; \cancel{m}\,\frac{v^{2}}{\cancel{r}}"></div></div>
+    <div class="eq frag result"><span class="eq-lab">Velocitat orbital</span><div class="tex" data-tex="v=\sqrt{\dfrac{G\,M}{r}}"></div></div>
+  </div>
+  <p class="aside frag">Una llauna de <span data-v="massa_prototip"></span>&nbsp;g i un satèl·lit d'una tona, a la mateixa altura, van exactament igual de ràpid.</p>
+</section></div></div>
+  <p class="prose"><span class="pnum">05</span>La gravetat és justament la força centrípeta que corba la trajectòria. Si les igualo, la massa del satèl·lit surt a les dues bandes i s&#x27;anul·la. Queda v igual a l&#x27;arrel de GM partit per r: només depèn de l&#x27;altura. La meva llauna i un satèl·lit d&#x27;una tona, a la mateixa altura, van igual de ràpid.</p>
+</article>
+<article class="chap" id="p6">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 06 · FÍSICA · Xifra gegant ===================== -->
+<section class="slide s06" data-n="6" data-phase="02 Física de vol" data-clock="-420" data-time="40" data-source="Recalculat amb T = 2π√(r³/GM) · TR 2.2.4.3 i 4.1.1 · GEO: dia sideri">
+  <div class="head"><h2 class="headline">Com més amunt, més lent: de <span data-v="periode_min"></span> minuts per volta a un dia sencer</h2></div>
+  <div class="giants">
+    <div class="giant"><b class="mono accent"><span data-v="periode_min"></span><small>min</small></b><p>per volta a <span data-v="altitud" data-d="1"></span>&nbsp;km · la missió del TR</p></div>
+    <div class="giant"><b class="mono"><span data-v="geo_T_text"></span></b><p>per volta a <span data-v="ref_geo"></span>&nbsp;km · òrbita geoestacionària</p></div>
+  </div>
+  <div class="scale-strip" aria-label="Distàncies des del centre de la Terra a escala">
+    <svg viewBox="0 0 1728 120" preserveAspectRatio="none" id="s06-strip"></svg>
+  </div>
+  <div class="kepler"><div class="tex" data-tex="\frac{T^{2}}{r^{3}} = \frac{4\pi^{2}}{G\,M} = K"></div><span>Tercera llei de Kepler: K només depèn de la Terra</span></div>
+</section></div></div>
+  <p class="prose"><span class="pnum">06</span>Del període en surt la tercera llei de Kepler: com més amunt, més lent. A la meva òrbita, 96 minuts per volta. A 35.786 km, un dia sencer: per això els satèl·lits geoestacionaris semblen quiets al cel.</p>
+</article>
+<article class="chap" id="p7">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 07 · INTEGRACIÓ · Subsistemes ===================== -->
+<section class="slide s07" data-n="7" data-phase="03 Integració" data-clock="-360" data-time="40" data-source="TR 2.3 i 3.3 · EPS: subsistema d'energia · TT&amp;C: telemetria i telecomandament · OBC: ordinador de bord">
+  <div class="head"><h2 class="headline">Un satèl·lit és una plataforma que manté viva una càrrega útil</h2></div>
+  <div class="anatomy">
+    <svg viewBox="0 0 360 560" class="can-svg" aria-hidden="true">
+      <ellipse cx="180" cy="60" rx="140" ry="40" class="can-top"/>
+      <path d="M40 60 V500 A140 40 0 0 0 320 500 V60" class="can-body"/>
+      <rect x="110" y="150" width="140" height="70" rx="8" class="mod ok"/><text x="180" y="192" class="mod-t">OBC</text>
+      <rect x="90" y="260" width="180" height="140" rx="8" class="mod ok"/><text x="180" y="336" class="mod-t">PAYLOAD</text>
+      <rect x="110" y="430" width="140" height="44" rx="8" class="mod ko"/><text x="180" y="458" class="mod-t ko">EPS</text>
+    </svg>
+    <ul class="subs">
+      <li class="ok frag"><i>✓</i><div><b>Estructura</b><span>Xassís de PLA de <span data-v="massa_xassis" data-d="2"></span>&nbsp;g</span></div></li>
+      <li class="ok frag"><i>✓</i><div><b>Ordinador de bord (OBC)</b><span>ESP32-WROOM-32</span></div></li>
+      <li class="ok frag"><i>✓</i><div><b>Càrrega útil</b><span>BME280 · MPU6050 · BH1750</span></div></li>
+      <li class="ko frag"><i>✗</i><div><b>Energia (EPS)</b><span>No en té: s'alimenta pel cable USB</span></div></li>
+      <li class="ko frag"><i>✗</i><div><b>Comunicacions (TT&amp;C)</b><span>No en té: les dades viatgen pel cable</span></div></li>
+    </ul>
+  </div>
+</section></div></div>
+  <p class="prose"><span class="pnum">07</span>Un satèl·lit té una càrrega útil, que és la missió, i una plataforma que la manté viva. El meu prototip té l&#x27;estructura, l&#x27;ordinador de bord i els sensors. No té ni energia pròpia ni ràdio: tot passa pel cable USB. Recordeu aquests dos grisos: tornaran al final.</p>
+</article>
+<article class="chap" id="p8">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 08 · INTEGRACIÓ · Abans / després ===================== -->
+<section class="slide s08" data-n="8" data-phase="03 Integració" data-clock="-330" data-time="40" data-source="TR 3.1 i annex C · pla d'OnShape d'elaboració pròpia · xassís CubeSat: CubeSat.net (fig. 16 del TR)">
+  <div class="head"><h2 class="headline">Un cub de <span data-v="cubesat_peces"></span> peces era massa complex: el vaig redissenyar com una llauna de <span data-v="cansat_peces"></span></h2></div>
+  <div class="ba">
+    <figure class="before"><img src="assets/tr/fig16-xassis-cubesat-1u.png" alt="Xassís CubeSat 1U">
+      <figcaption><b>Abans · CubeSat 1U</b><span><span data-v="cubesat_costat"></span>×<span data-v="cubesat_costat"></span>×<span data-v="cubesat_costat"></span> cm · <span data-v="cubesat_peces"></span> peces</span></figcaption></figure>
+    <div class="why">
+      <p class="mono">Per què?</p>
+      <ul><li>Sense impressora pròpia</li><li>Sense plànols de referència</li><li>Massa peces per encaixar</li></ul>
+      <svg viewBox="0 0 200 40" class="arrow" aria-hidden="true"><path d="M0 20 H180 M166 8 L184 20 L166 32"/></svg>
+    </div>
+    <figure class="after"><img src="assets/tr/annexC-plano-onshape.png" alt="Pla d'OnShape del xassís cilíndric en dues peces">
+      <figcaption><b>Després · format CanSat</b><span>Ø<span data-v="canSat_diametre"></span> × <span data-v="canSat_alcada"></span>&nbsp;mm · <span data-v="cansat_peces"></span> peces · OnShape</span></figcaption></figure>
+  </div>
+</section></div></div>
+  <p class="prose"><span class="pnum">08</span>Volia fer un CubeSat, però eren 6 peces i no tenia impressora ni plànols. Vaig canviar al format CanSat, que té la mida d&#x27;una llauna de refresc: 66 per 115 mil·límetres. El vaig dissenyar des de zero a OnShape, en només dues peces.</p>
+</article>
+<article class="chap" id="p9">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 09 · INTEGRACIÓ · Impressió ===================== -->
+<section class="slide s09" data-n="9" data-phase="03 Integració" data-clock="-300" data-time="35" data-source="TR 3.2.2 · filament PolyTerra PLA (Polymaker) · laminador: captura pròpia (fig. 18)">
+  <div class="head"><h2 class="headline"><span data-v="temps_impressio"></span> d'impressió per a un xassís de només <span data-v="massa_xassis" data-d="2"></span>&nbsp;g</h2></div>
+  <div class="print-giant"><b class="mono accent" data-v="temps_impressio"></b><p>a <span data-v="broquet_temp"></span>&nbsp;°C, capa a capa</p></div>
+  <div class="mass-bar">
+    <p class="mb-title"><span data-v="filament_total" data-d="2"></span>&nbsp;g de filament gastat</p>
+    <div class="mb" id="s09-bar"></div>
+  </div>
+  <figure class="slicer"><img src="assets/tr/fig18-laminador-suports-arbre.png" alt="Captura del laminador: el xassís en taronja envoltat de suports en forma d'arbre en verd"><figcaption>En verd, els suports en arbre que es van retirar a mà</figcaption></figure>
+</section></div></div>
+  <p class="prose"><span class="pnum">09</span>Imprimir-lo va durar 14 hores i 48 minuts. Es van gastar 93 grams de plàstic, però 38 eren suports que vaig treure a mà. El xassís final pesa 55 grams.</p>
+</article>
+<article class="chap" id="p10">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 10 · INTEGRACIÓ · Bus I2C ===================== -->
+<section class="slide s10" data-n="10" data-phase="03 Integració" data-clock="-240" data-time="45" data-source="TR 3.3.3 · adreces de l'annex B · esquema d'elaboració pròpia a partir de la fig. 22">
+  <div class="head"><h2 class="headline">Tres sensors i un cervell es parlen per un sol parell de cables</h2></div>
+  <svg class="i2c" viewBox="0 0 1728 640" aria-label="Bus I2C: l'ESP32 connectat als tres sensors per les línies SDA i SCL">
+    <rect x="0" y="150" width="330" height="330" rx="14" class="chip"/>
+    <text x="165" y="300" class="chip-t">ESP32</text><text x="165" y="345" class="chip-s">ordinador de bord</text>
+    <text x="345" y="248" class="pin" data-v="i2c_sda"></text>
+    <text x="345" y="398" class="pin" data-v="i2c_scl"></text>
+    <path id="s10-sda" class="bus sda" d="M330 270 H1700"/>
+    <path id="s10-scl" class="bus scl" d="M330 420 H1700"/>
+    <text x="1700" y="255" class="bus-t" text-anchor="end">SDA · dades</text>
+    <text x="1700" y="405" class="bus-t" text-anchor="end">SCL · rellotge</text>
+    <g class="dev" transform="translate(560 0)"><path d="M90 270 V96 M130 420 V96" class="drop"/><rect x="0" y="0" width="220" height="96" rx="10" class="sens"/><text x="110" y="42" class="sens-t">BME280</text><text x="110" y="76" class="sens-a" data-v="addr_bme280"></text></g>
+    <g class="dev dead" transform="translate(930 0)"><path d="M90 270 V96 M130 420 V96" class="drop"/><rect x="0" y="0" width="220" height="96" rx="10" class="sens"/><text x="110" y="42" class="sens-t">MPU6050</text><text x="110" y="76" class="sens-a"><tspan data-v="addr_mpu6050"></tspan> · cremat</text></g>
+    <g class="dev" transform="translate(1300 0)"><path d="M90 270 V96 M130 420 V96" class="drop"/><rect x="0" y="0" width="220" height="96" rx="10" class="sens"/><text x="110" y="42" class="sens-t">BH1750</text><text x="110" y="76" class="sens-a" data-v="addr_bh1750"></text></g>
+    <g id="s10-packets"></g>
+    <text x="330" y="560" class="foot-t">Cada sensor té una adreça fixa de fàbrica: l'ESP32 els crida per nom, un darrere l'altre, cada <tspan data-v="periode_mostra"></tspan> ms</text>
+  </svg>
+</section></div></div>
+  <p class="prose"><span class="pnum">10</span>El cervell és un ESP32, que parla amb els tres sensors per un bus I2C. Només dos cables de dades per a tots: cada sensor té la seva adreça, com un número de porta. L&#x27;ESP32 els pregunta un per un, cada mig segon. Un d&#x27;ells, l&#x27;MPU6050, ja no respon: ara veureu per què.</p>
+</article>
+<article class="chap" id="p11">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 11 · TELEMETRIA ===================== -->
+<section class="slide dark s11" data-n="11" data-phase="04 Telemetria" data-clock="-180" data-time="80">
+  <div class="grid-bg"></div>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="console-head">
+    <h2 class="headline">En directe: el satèl·lit mesura aquesta sala dues vegades per segon</h2>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="tm-connect">Connectar satèl·lit</button>
+    <button class="btn" id="tm-replay">Reproduir gravació</button>
+    <span class="pendent" title="incoherencies.md #13: el codi de l'annex B s'atura si l'MPU6050 no respon">Pendent #13 · codi ESP32</span>
+    <span class="pendent simulat" id="tm-simulat" hidden>Gravació SIMULADA</span>
+    <div class="status" id="tm-status" data-state="idle"><i></i><span>Esperant senyal</span></div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="lab">Temperatura<small>BME280 · 0x76</small></div>
+      <div class="val" id="tm-temp">--,-<u>°C</u></div><canvas id="tm-c-temp"></canvas></div>
+    <div class="row"><div class="lab">Pressió<small>BME280 · 0x76</small></div>
+      <div class="val" id="tm-pres">----,-<u>hPa</u></div><canvas id="tm-c-pres"></canvas></div>
+    <div class="row"><div class="lab">Llum<small>BH1750 · 0x23</small></div>
+      <div class="val" id="tm-lux">---<u>lux</u></div><canvas id="tm-c-lux"></canvas></div>
+  </div>
+  <div class="bottom">
+    <div class="raw" id="tm-raw"><b>Última trama</b> · cap encara</div>
+    <div class="dead">MPU6050 · 0x68 · CREMAT · columnes amagades</div>
+  </div>
+  <footer class="foot"><span>USB sèrie · <span data-v="baud"></span> baud · una trama cada <span data-v="periode_mostra"></span> ms · eix: últims 60 s</span><span class="num"></span></footer>
+</section></div></div>
+  <p class="prose"><span class="pnum">11</span>Ara el connecto. Cada mig segon envia una línia de dades. Tapo el sensor de llum: mireu com cau a zero. Bufo amb una canyeta: la pressió puja. Això és el que fa un satèl·lit de veritat: mesurar i enviar, però aquí per cable.</p>
+</article>
+<article class="chap" id="p12">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 12 · TELEMETRIA · Resultats ===================== -->
+<section class="slide s12" data-n="12" data-phase="04 Telemetria" data-clock="-150" data-time="45" data-source="TR 3.5, figures 25, 28 i 29 · límit del BME280: full de dades de Bosch (300–1.100 hPa)">
+  <div class="head"><h2 class="headline">Els sensors ambiental i de llum responen; la IMU es va cremar en soldar-la</h2></div>
+  <div class="results">
+    <div class="res"><p class="res-t">Temperatura i humitat · BME280</p><svg id="s12-th" viewBox="0 0 520 470"></svg></div>
+    <div class="res"><p class="res-t">Pressió · BME280</p><svg id="s12-p" viewBox="0 0 520 470"></svg></div>
+    <div class="res"><p class="res-t">Llum · BH1750</p><svg id="s12-l" viewBox="0 0 520 470"></svg></div>
+  </div>
+  <div class="imu-dead"><b>✗ MPU6050 (acceleròmetre i giroscopi)</b><span>Es va fondre un component mentre el soldava: sense dades. El codi ja el llegeix; caldria substituir-lo.</span></div>
+</section></div></div>
+  <p class="prose"><span class="pnum">12</span>A casa vaig provar el sensor ambiental a la terrassa, al menjador i al lavabo amb la dutxa. El de llum distingeix 750, 45 i 5 lux. Sóc honest amb una dada: els 1.130 hPa bufant superen el límit del sensor, i cal repetir la prova. I l&#x27;MPU6050 es va cremar en soldar-lo.</p>
+</article>
+<article class="chap" id="p13">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 13 · SIMULACIÓ ===================== -->
+<section class="slide dark s13" data-n="13" data-phase="05 Simulació orbital" data-clock="-60" data-time="55">
+  <div class="grid-bg"></div>
+  <header class="chrome"><span class="mission">CANSAT-50</span><span class="phase"></span><span class="clock"></span></header>
+  <div class="console-head">
+    <h2 class="headline">A <span data-v="altitud" data-d="1"></span>&nbsp;km faria <span data-v="voltes_dia"></span> voltes al dia a <span data-v="v_orbital_kms" data-d="2"></span>&nbsp;km/s</h2>
+  </div>
+  <div class="sim"><canvas id="orb-canvas" aria-label="Terra i òrbita dibuixades a escala"></canvas></div>
+  <div class="panel">
+    <div class="alt"><span>Altitud</span><b id="orb-h">0<u>km</u></b></div>
+    <div class="slider">
+      <input type="range" id="orb-range" min="0" max="1000" step="1" aria-label="Altitud de l'òrbita, escala logarítmica de 200 a 36.000 km">
+      <div class="ticks" id="orb-ticks"></div>
+    </div>
+    <div class="kvs">
+      <div class="kv"><span>Velocitat orbital</span><b id="orb-v">-</b></div>
+      <div class="kv"><span>Període</span><b id="orb-T">-</b></div>
+      <div class="kv"><span>Voltes al dia</span><b id="orb-n">-</b></div>
+      <div class="kv"><span>Finestra màx. (&gt;10°)</span><b id="orb-w">-</b></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="orb-mission">Missió del TR</button>
+      <span class="mono" style="font-size:20px;color:var(--c-ink-2)">↑ ↓ ajusten l'altitud</span>
+    </div>
+    <p class="note">Fórmules i mètode del TR (sense rotació terrestre) · *ISS: dada externa</p>
+  </div>
+  <footer class="foot"><span>G = <span data-v="G" data-f="sci"></span> · M = <span data-v="M_terra" data-f="sci"></span>&nbsp;kg · R = <span data-v="R_terra"></span>&nbsp;km</span><span class="num"></span></footer>
+</section></div></div>
+  <p class="prose"><span class="pnum">13</span>Ara imaginem que el posem en òrbita. Vaig triar 15 voltes al dia, perquè la traça es repeteixi cada dia: això dona 572 km d&#x27;altitud. A aquesta altura aniria a 7,57 km per segon. Si el pujo fins al GEO, va molt més lent.</p>
+</article>
+<article class="chap" id="p14">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 14 · SIMULACIÓ · Finestra ===================== -->
+<section class="slide dark s14" data-n="14" data-phase="05 Simulació orbital" data-clock="-40" data-time="40" data-source="TR 4.1.2 · λ = arccos(R·cos ε / r) − ε · t = 2λ/ω · sense rotació terrestre · passades/dia: estimació del TR">
+  <div class="grid-bg"></div>
+  <div class="console-head"><h2 class="headline">Des de Catalunya l'escoltaríem <span data-v="finestra_mitjana"></span> minuts per passada, <span data-v="finestra_0_min" data-d="1"></span> com a màxim</h2></div>
+  <svg class="window" viewBox="0 0 980 720" id="s14-svg" aria-label="Triangle entre el centre de la Terra, l'estació a Catalunya i el satèl·lit a l'horitzó"></svg>
+  <div class="win-panel">
+    <div class="wp-row"><span>D'horitzó a horitzó</span><b class="mono" id="s14-w0"></b><small>màxim teòric</small></div>
+    <div class="wp-row hero"><span>Per sobre de 10°</span><b class="mono" id="s14-w10"></b><small>màxim real</small></div>
+    <div class="wp-row"><span>Mitjana per passada</span><b class="mono"><span data-v="finestra_mitjana"></span>&nbsp;min</b><small>estimació del TR</small></div>
+    <div class="wp-row"><span>Passades útils al dia</span><b class="mono" data-v="passades_dia"></b><small><span data-v="temps_diari"></span> min/dia en total</small></div>
+  </div>
+</section></div></div>
+  <p class="prose"><span class="pnum">14</span>Des de Catalunya, només el veuríem quan és per sobre de l&#x27;horitzó. Amb trigonometria, una passada dura com a màxim 12 minuts i mig, i 8 si comptem a partir de 10 graus. De mitjana, uns 5 a 8 minuts, en 4 a 6 passades al dia.</p>
+</article>
+<article class="chap" id="p15">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 15 · SIMULACIÓ · Tsiolkovski ===================== -->
+<section class="slide dark s15" data-n="15" data-phase="05 Simulació orbital" data-clock="-20" data-time="40" data-source="TR 4.2 · Isp = 315 s · pèrdues de 1.600 m/s: supòsit · coet d'una sola etapa: ordre de magnitud">
+  <div class="grid-bg"></div>
+  <div class="console-head"><h2 class="headline">Per pujar-hi <span data-v="massa_vol"></span>&nbsp;g calen, com a mínim, <span data-v="combustible_prototip" data-d="2"></span>&nbsp;kg de combustible</h2></div>
+  <div class="dv">
+    <div class="dv-row"><span>Δv ideal (altura + velocitat)</span><b class="mono"><span data-v="dv_ideal" data-d="1"></span>&nbsp;m/s</b></div>
+    <div class="dv-row"><span>+ pèrdues per gravetat i fregament</span><b class="mono"><span data-v="dv_perdues"></span>&nbsp;m/s</b></div>
+    <div class="dv-row tot"><span>Δv total</span><b class="mono"><span data-v="dv_total" data-d="1"></span>&nbsp;m/s</b></div>
+    <div class="tex" data-tex="\frac{m_0}{m_f}=e^{\,\Delta v/(I_{sp}\,g_0)}\approx {{ratio_masses}}"></div>
+  </div>
+  <div class="stack" id="s15-stack" aria-label="Blocs de combustible i un bloc que arriba a l'òrbita"></div>
+  <div class="stack-lab"><p><b class="accent mono" data-v="blocs_combustible"></b> blocs de combustible</p><p><b class="mono">1</b> arriba a l'òrbita (tancs, motor i satèl·lit)</p></div>
+  <div class="mass-cmp" id="s15-cmp"></div>
+</section></div></div>
+  <p class="prose"><span class="pnum">15</span>Per pujar-lo cal un canvi de velocitat d&#x27;uns 9,8 km per segon. Segons Tsiolkovski, de cada 24 kg a la rampa, només un arriba a l&#x27;òrbita. Per als meus 103 grams, com a mínim 2,37 kg de combustible. I és una cota baixa: no compta els tancs ni les etapes.</p>
+</article>
+<article class="chap" id="p16">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 16 · REENTRADA · Pressupost ===================== -->
+<section class="slide s16" data-n="16" data-phase="06 Reentrada" data-clock="-10" data-time="35" data-source="TR, annex A · preu de cada component amb IVA · cost de materials (sense eines ni impressora)">
+  <div class="head"><h2 class="headline">Tot el prototip ha costat <span data-v="cost_total" data-d="2"></span>&nbsp;€: <span data-v="marge_pressupost" data-d="2"></span>&nbsp;€ per sota del límit</h2></div>
+  <div class="budget" id="s16-budget"></div>
+  <p class="budget-note frag">Si substituís l'MPU6050 cremat, el total passaria a <b class="mono ko-t"><span data-v="cost_amb_mpu_nou" data-d="2"></span>&nbsp;€</b>: per sobre del límit.</p>
+  <p class="budget-ref">Un satèl·lit real, segons el TR: <b>milers d'euros</b>.</p>
+</section></div></div>
+  <p class="prose"><span class="pnum">16</span>Tot el prototip ha costat 48,46 euros: 1,54 per sota del límit. Però si substitueixo l&#x27;MPU cremat, me&#x27;n vaig a 57,45 euros. Amb 50 euros justos, o un sensor o l&#x27;altre.</p>
+</article>
+<article class="chap" id="p17">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 17 · REENTRADA · El que falta ===================== -->
+<section class="slide s17" data-n="17" data-phase="06 Reentrada" data-clock="-5" data-time="45" data-source="TR, conclusions (p. 41) i 2.3.1">
+  <div class="head"><h2 class="headline">Li falten energia, ràdio, blindatge i un material que aguanti més de <span data-v="pla_estovament"></span>&nbsp;°C</h2></div>
+  <img class="can17" src="assets/img/llauna.jpg" alt="El prototip">
+  <svg class="callouts" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M560 380 L760 300 H900"/><path d="M600 560 L760 520 H900"/><path d="M560 720 L760 740 H900"/><path d="M520 880 L760 960 H900"/>
+  </svg>
+  <ol class="missing">
+    <li class="frag"><b>Energia</b><span>Panells solars i bateries per als eclipsis. Ara: cable USB.</span></li>
+    <li class="frag"><b>Ràdio</b><span>Antena per parlar a més de <span data-v="distancia_TR"></span>&nbsp;km. Ara: cable USB.</span></li>
+    <li class="frag"><b>Blindatge</b><span>Electrònica protegida contra la radiació.</span></li>
+    <li class="frag"><b>Material</b><span>El PLA s'estova a <span data-v="pla_estovament"></span>&nbsp;°C; a l'espai cal metall certificat.</span></li>
+  </ol>
+</section></div></div>
+  <p class="prose"><span class="pnum">17</span>Per anar a l&#x27;espai de veritat, li falten quatre coses. Energia: panells i bateries. Ràdio: antena per parlar a més de 2.700 km. Blindatge contra la radiació. I un material que no s&#x27;estovi a 45 graus, com fa el PLA.</p>
+</article>
+<article class="chap" id="p18">
+  <div class="read-frame"><div class="read-stage"><!-- ===================== 18 · REENTRADA · Veredicte ===================== -->
+<section class="slide s18" data-n="18" data-phase="06 Reentrada" data-clock="0" data-time="35" data-source="Pau Clapera Ruiz · TR 2n Batxillerat A · EMT · tutor: Pedro Muñoz">
+  <div class="head"><h2 class="headline">No es pot anar a l'espai amb <span data-v="pressupost_limit"></span>&nbsp;€, però sí entendre com s'hi va</h2></div>
+  <div class="checks final">
+    <div class="check yes"><span class="box" aria-hidden="true">✓</span><div><b>Prototip funcional</b><p>Mesura i transmet a terra, amb 2 dels 3 sensors</p></div></div>
+    <div class="check no"><span class="box" aria-hidden="true">✗</span><div><b>Apte per a l'espai</b><p>Sense energia, ràdio ni blindatge</p></div></div>
+  </div>
+  <p class="hyp-verdict"><b>Hipòtesi confirmada</b> · prototip sí, espai no</p>
+  <blockquote class="message frag">Amb <span data-v="cost_total" data-d="2"></span>&nbsp;€ no es pot posar un satèl·lit a l'espai, però sí construir-ne un que pensa, mesura i transmet com un de veritat, i calcular exactament què li faria falta per arribar-hi.</blockquote>
+  <p class="vote-result frag" id="vote-result"></p>
+</section></div></div>
+  <p class="prose"><span class="pnum">18</span>La resposta és no: amb 50 euros no es pot anar a l&#x27;espai. La hipòtesi es confirma: prototip sí, espai no. Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular què li faltaria. Al principi, alguns de vosaltres pensàveu que sí. Ara ja sabeu per què no.</p>
+</article>
+</main>
+<footer class="read-foot">Generat del mateix contingut que la presentació (index.html) · dades: data/dades.json · annex amb deduccions i codi: tecla A a la presentació</footer>
+<script src="data/dades.js"></script>
+<script src="data/telemetria_SIMULAT.js"></script>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/core.js"></script>
+<script src="js/telemetry.js"></script>
+<script src="js/orbit.js"></script>
+<script src="js/slides.js"></script>
+
+<script>
+(function(){
+  const H = window.CANSAT.val('altitud'), can = document.querySelector('.rail-can'), alt = document.getElementById('rail-alt');
+  function upd(){ const p = Math.min(1, scrollY / (document.documentElement.scrollHeight - innerHeight));
+    can.style.setProperty('--p', p); alt.textContent = window.CANSAT.fmt(p * H, 0) + ' km'; }
+  addEventListener('scroll', upd, {passive:true}); upd();
+})();
+</script>
+</body>
+</html>
