@@ -28,7 +28,7 @@ Pantalla 1: + / − compten les mans alçades · Pantalla 13: ↑ ↓ canvien l'
 - `tools/recalcul.py`: recàlcul independent de tota la física.
 
 ## Documents de preparació
-- `docs/notes-orador.md` (`python3 tools/genera_notes.py`) · `docs/preguntes-tribunal.md` · `docs/pla-B.md` · `docs/verificacio-final.md` (rúbrica i pendents)
+- `docs/guio-complet.md` (text sencer) · `docs/notes-orador.md` (`python3 tools/genera_notes.py`) · `docs/preguntes-tribunal.md` · `docs/pla-B.md` · `docs/verificacio-final.md` (rúbrica i pendents)
 
 ## Regenerar i provar
 ```bash
