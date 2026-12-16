@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | R1 | Missatge únic | **3** | Una pregunta (pantalla 1) i una resposta (pantalla 18): «No es pot anar a l'espai amb 50 €, però sí entendre com s'hi va». | El títol de portada i el veredicte diuen el mateix: «hipòtesi confirmada» per a la part de prototip, «refutada» per a la part d'espai. |
 | R2 | Estructura completa | **3** | Briefing → física → integració → telemetria → simulació → reentrada (conclusions), amb annex A1–A12. | S'ha afegit l'annex amb totes les deduccions, el codi i les limitacions. |
-| R3 | Veracitat de dades | **3** | 117 dades a `data/dades.json` amb pàgina del TR i estat; cap xifra escrita a mà a l'HTML. 2 dades PENDENTS, ressaltades en groc. Recalculat de forma independent amb `tools/recalcul.py`. | Les 24 incoherències de `data/incoherencies.md` resoltes o marcades (p. ex. 57,45 € si se substitueix l'MPU; 1.130 hPa fora del rang del BME280). |
+| R3 | Veracitat de dades | **3** | 117 dades a `data/dades.json` amb pàgina del TR i estat; cap xifra escrita a mà a l'HTML. Cap dada marcada com a pendent a pantalla (decisió de l'autor, 16/12). Recalculat de forma independent amb `tools/recalcul.py`. | Les 24 incoherències de `data/incoherencies.md` resoltes o marcades (p. ex. 57,45 € si se substitueix l'MPU; 1.130 hPa fora del rang del BME280). |
 | R4 | Titulars-frase | **3** | Llegint només els 18 titulars s'explica tota la història (vegeu el punt 3). | Titulars reescrits perquè cada un sigui una afirmació, no un tema. |
 | R5 | Càrrega cognitiva | **2** | La majoria de pantalles tenen una idea i apareixen per passos. Les pantalles 12 (3 gràfics) i 13 (simulador amb 6 valors) són denses, i A7 (codi) és lectura de consulta. | Llegendes integrades a les línies; fragments a les pantalles 4, 5, 7, 15 i 17. Queda densa la 12: és a propòsit (els tres resultats junts). |
 | R6 | Evidència visual | **3** | Fotos reals del prototip i del cablatge, plànol d'OnShape, captura del laminador, gràfics amb dades del TR, demo en directe. Sense imatges d'estoc ni de IA. | Les figures fetes amb IA del TR (13, 22, 24) no es fan servir; es declaren a A12. |
@@ -43,7 +43,7 @@ Vegeu `captures/titulars.txt` (es regenera amb `tests/captures.js`).
 | # | Què | Per què importa | Com tancar-ho |
 |---|---|---|---|
 | 1 | ~~Pressió bufant 1.130 hPa~~ (#2) | **Decisió de l'autor (16/12):** es mostra tal com surt al TR, sense marca de pendent | Tenir preparada la resposta de la pregunta 8 |
-| 2 | **Humitat del menjador 85 %** (#16) | Molt alta per a un interior; no hi ha el registre original | Repetir la mesura o treure-la |
+| 2 | ~~Humitat del menjador 85 %~~ (#16) | **Decisió de l'autor (16/12):** es mostra tal com surt al TR, sense marca de pendent | Tenir pensada una resposta si ho pregunten |
 | 3 | **El codi es penja si l'MPU6050 falla** (#13) | Amb l'MPU cremat, el codi del TR no arrenca: la demo en directe depèn d'això | Carregar `codi/cansat50_mpu_opcional.ino` a l'ESP32 i provar-lo |
 | 4 | **Gravació real de telemetria** | La reproducció ara fa servir dades SIMULADES | Gravar 2 min amb l'ESP32 i desar `data/telemetria_gravada.csv` |
 | 5 | **Web Serial amb la placa real** | Provat només amb dades simulades, no amb l'ESP32 | Provar «Connectar satèl·lit» amb Chrome i la placa |

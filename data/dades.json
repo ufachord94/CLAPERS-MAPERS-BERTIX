@@ -317,8 +317,8 @@
    "unitat": "%",
    "context": "Situació 2 menjador",
    "pagina_TR": 32,
-   "estat": "PENDENT",
-   "nota": "85 % en un menjador a 22 °C és molt alt; risc de pregunta (#16)"
+   "estat": "verificat",
+   "nota": "Decisió de l'autor (16/12/2026): es presenta tal com surt al TR"
   },
   {
    "id": "temp_lavabo",

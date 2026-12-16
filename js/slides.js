@@ -102,7 +102,7 @@
   if (th) {
     defs(th);
     hbars(th, 'Temperatura (°C)', [{ label: 'Terrassa', v: val('temp_terrassa') }, { label: 'Menjador', v: val('temp_menjador') }, { label: 'Lavabo', v: val('temp_lavabo') }], 35, ' °C');
-    hbars(th, 'Humitat relativa (%)', [{ label: 'Terrassa', v: val('hum_terrassa') }, { label: 'Menjador', v: val('hum_menjador'), pend: 'PENDENT #16' }, { label: 'Lavabo', v: val('hum_lavabo') }], 100, ' %', 0, 235);
+    hbars(th, 'Humitat relativa (%)', [{ label: 'Terrassa', v: val('hum_terrassa') }, { label: 'Menjador', v: val('hum_menjador') }, { label: 'Lavabo', v: val('hum_lavabo') }], 100, ' %', 0, 235);
   }
   const pr = $('#s12-p');
   if (pr) {
