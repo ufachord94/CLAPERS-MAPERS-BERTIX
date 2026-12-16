@@ -5,7 +5,7 @@ Text sencer per dir en veu alta, pantalla per pantalla. Parla en Pau, sol.
 - **Entre claudàtors** hi ha el que fas (tecles, gestos, pauses). No es diu.
 - El temps de cada pantalla és l'objectiu de la vista d'orador (tecla P). El text està calculat a 130 paraules/min i deixa marge per a pauses i la demo.
 - No l'aprenguis de memòria paraula per paraula: aprèn-te **la primera frase i l'última** de cada pantalla. El mig, explica'l.
-- **Recompte:** unes 1.180 paraules = 9 min parlats sobre 12 min 55 s (71 %, límit 90 %). El 29 % restant són pauses i la demo. Cap pantalla passa del seu temps.
+- **Recompte:** unes 1.250 paraules = 9 min 40 s parlats sobre 12 min 55 s (75 %, límit 90 %). El 25 % restant són pauses, la demo i els interactius (5 i 6). Només la 15 s'allarga uns 10 s.
 - Les xifres són les de `data/dades.json`. Si en canvies una, canvia-la també aquí.
 
 ---
@@ -72,7 +72,13 @@ Què el fa caure? La gravetat. I què el fa girar? La força centrípeta. Doncs 
 
 [→] Em queda que la velocitat és l'arrel de G per la massa de la Terra, partit pel radi. Només depèn de l'altura.
 
-[Aixeca la llauna.] Això vol dir que aquesta llauna de 80 grams i un satèl·lit d'una tona, a la mateixa altura, anirien exactament igual de ràpid.
+[→ Apareix l'animació.] Mireu: aquí tinc la meva llauna, de 103 grams, i l'Estació Espacial Internacional, que pesa uns 420.000 quilos. A la mateixa òrbita.
+
+[Assenyala «Tots dos a 7,57 km/s».] Tots dos van a 7,57 quilòmetres per segon. Exactament igual.
+
+[Arrossega la barra d'altitud cap a la dreta, fins a uns 2.000 km.] Si els pujo, tots dos van més lents, però continuen junts.
+
+[Doble clic a la barra per tornar a 572,4 km.] La massa no importa. Només l'altura.
 
 [→]
 
@@ -82,7 +88,11 @@ D'aquí surt la tercera llei de Kepler: com més amunt és l'òrbita, més lent 
 
 A l'òrbita que he triat per al meu satèl·lit, una volta dura 96 minuts.
 
-[Assenyala el final de la franja.] I a 35.786 quilòmetres d'altura triga 23 hores i 56 minuts, el mateix que la Terra a girar sobre si mateixa. Per això els satèl·lits geoestacionaris semblen quiets al cel.
+[Agafa la bola taronja i arrossega-la a poc a poc cap a la dreta. Assenyala la taula.] Si allunyo el satèl·lit, mireu la taula: el radi creix, la velocitat baixa i els minuts per volta pugen.
+
+[Deixa-la anar a l'extrem, on s'enganxa a GEO.] I a 35.786 quilòmetres d'altura triga 23 hores i 56 minuts, el mateix que la Terra a girar sobre si mateixa. Per això els satèl·lits geoestacionaris semblen quiets al cel.
+
+[Doble clic a la franja: la bola torna a la missió del TR.]
 
 [→]
 
@@ -198,13 +208,17 @@ De mitjana, serien de 5 a 8 minuts per passada, unes 4 a 6 passades al dia.
 
 [→]
 
-## 15 · Combustible · 0:40
+## 15 · Combustible · 0:40 (+10 s pel desenvolupament)
 
 I quant costaria pujar-lo? Cal un canvi de velocitat d'uns 9,8 quilòmetres per segon, comptant les pèrdues per l'aire i la gravetat.
 
-[Deixa caure els blocs.] Amb l'equació del coet de Tsiolkovski, de cada 24 quilos que hi ha a la rampa, només un arriba a l'òrbita.
+[Assenyala la primera fórmula del quadre.] Per saber quant combustible cal, faig servir l'equació del coet de Tsiolkovski: el canvi de velocitat és l'impuls específic, per la gravetat, pel logaritme de la massa inicial partit per la final.
 
-Per als meus 103 grams, amb pila inclosa, calen com a mínim 2,37 quilos de combustible. I això sense comptar el coet.
+[Segona fórmula.] Si aïllo la relació de masses, em queda e elevat a 9.826,6 partit per 315 per 9,81. Això és e elevat a 3,18, que dona 24,05.
+
+[Assenyala els blocs.] Vol dir que de cada 24 quilos que hi ha a la rampa, només un arriba a l'òrbita. La resta, el 95,8 %, és combustible.
+
+[Tercera fórmula.] Per als meus 103 grams, amb pila inclosa: 0,103 per 23,05. Calen com a mínim 2,37 quilos de combustible. I això sense comptar el coet.
 
 [→]
 
@@ -250,4 +264,4 @@ Moltes gràcies. Estic a punt per a les vostres preguntes.
 |---|---|
 | +30 s | A la 6, digues només la primera i l'última frase. |
 | +60 s | Salta la 9 (**9 + Enter** → **10**) i explica la impressió en una frase a la 8. |
-| +90 s | A la 14, digues només «de 5 a 8 minuts per passada». A la 13, no moguis l'slider. |
+| +90 s | A la 14, digues només «de 5 a 8 minuts per passada». A la 13 i a la 5, no moguis l'slider. A la 6, no arrosseguis la bola. |
