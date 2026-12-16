@@ -5,7 +5,7 @@ Text sencer per dir en veu alta, pantalla per pantalla. Parla en Pau, sol.
 - **Entre claudàtors** hi ha el que fas (tecles, gestos, pauses). No es diu.
 - El temps de cada pantalla és l'objectiu de la vista d'orador (tecla P). El text està calculat a 130 paraules/min i deixa marge per a pauses i la demo.
 - No l'aprenguis de memòria paraula per paraula: aprèn-te **la primera frase i l'última** de cada pantalla. El mig, explica'l.
-- **Recompte:** unes 1.180 paraules = 9 min parlats sobre 12 min 55 s (71 %, límit 90 %). El 29 % restant són pauses, la demo i la votació. Cap pantalla passa del seu temps.
+- **Recompte:** unes 1.180 paraules = 9 min parlats sobre 12 min 55 s (71 %, límit 90 %). El 29 % restant són pauses i la demo. Cap pantalla passa del seu temps.
 - Les xifres són les de `data/dades.json`. Si en canvies una, canvia-la també aquí.
 
 ---
@@ -18,11 +18,7 @@ Això és un satèl·lit. O, si més no, això és el que volia que fos.
 
 La meva pregunta de recerca és senzilla: es pot dissenyar i construir un satèl·lit amb menys de 50 euros?
 
-Abans de començar, us demano una cosa. Aixequeu la mà els que creieu que sí, que es pot.
-
-[Compta les mans i prem + tantes vegades com mans. Somriu.]
-
-D'acord. Guardem aquest número. Al final hi tornarem.
+Aquesta llauna és la meva resposta. Al final us diré si ho he aconseguit.
 
 [→]
 
@@ -170,7 +166,7 @@ A casa vaig provar el sensor ambiental en tres llocs: la terrassa, a 8 graus; el
 
 El de llum distingeix clarament entre 750 lux amb la llanterna al màxim, 45 amb la llanterna al mínim i 5 amb els llums apagats.
 
-[Assenyala la línia vermella.] Però he de ser honest amb una dada: quan bufava, vaig llegir 1.130 hPa, i el sensor només arriba a 1.100. Aquesta prova s'ha de repetir.
+[Assenyala la pujada.] I la pressió respon: de 1.020 hPa en repòs a 1.130 hPa quan bufava a dins.
 
 I l'MPU6050 es va cremar quan el vaig soldar.
 
@@ -241,8 +237,6 @@ Per tant, la resposta és no. Amb 50 euros no es pot anar a l'espai.
 [Assenyala les caselles.] La hipòtesi es confirma: prototip, sí. Espai, no.
 
 [→] Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular exactament què li faltaria per arribar-hi.
-
-[→ Apareix la votació.] Al principi, alguns de vosaltres pensàveu que sí. Ara ja sabeu per què no.
 
 [Pausa. Mira el tribunal.]
 

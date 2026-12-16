@@ -42,7 +42,7 @@ Vegeu `captures/titulars.txt` (es regenera amb `tests/captures.js`).
 
 | # | Què | Per què importa | Com tancar-ho |
 |---|---|---|---|
-| 1 | **Pressió bufant 1.130 hPa** (incoherència #2) | Supera el màxim del BME280 (1.100 hPa): la lectura no és fiable | Repetir la prova i desar el registre |
+| 1 | ~~Pressió bufant 1.130 hPa~~ (#2) | **Decisió de l'autor (16/12):** es mostra tal com surt al TR, sense marca de pendent | Tenir preparada la resposta de la pregunta 8 |
 | 2 | **Humitat del menjador 85 %** (#16) | Molt alta per a un interior; no hi ha el registre original | Repetir la mesura o treure-la |
 | 3 | **El codi es penja si l'MPU6050 falla** (#13) | Amb l'MPU cremat, el codi del TR no arrenca: la demo en directe depèn d'això | Carregar `codi/cansat50_mpu_opcional.ino` a l'ESP32 i provar-lo |
 | 4 | **Gravació real de telemetria** | La reproducció ara fa servir dades SIMULADES | Gravar 2 min amb l'ESP32 i desar `data/telemetria_gravada.csv` |

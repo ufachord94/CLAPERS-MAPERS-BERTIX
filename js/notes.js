@@ -1,11 +1,10 @@
 /* Notes de l'orador · 3-5 frases clau per pantalla · ritme 130 paraules/min · total ≤ 90 % del temps.
    «gest» = acció física o de teclat. La comprovació de paraules és a tools/genera_notes.py (escriu docs/notes-orador.md) */
 window.NOTES = {
-  1: { gest: "Aixeca la llauna. Pregunta a la sala i compta mans amb la tecla +.", t: [
+  1: { gest: "Aixeca la llauna i fes una pausa de 2 segons.", t: [
     "Això és un satèl·lit. O això volia ser.",
     "La meva pregunta de recerca: es pot dissenyar i construir un satèl·lit amb menys de 50 euros?",
-    "Abans de començar, aixequeu la mà: qui creu que sí que es pot?",
-    "Al final de la presentació, tornarem a aquesta votació."] },
+    "Aquesta llauna és la meva resposta: al final us diré si ho he aconseguit."] },
   2: { gest: "Avança els tres punts de la línia de temps.", t: [
     "Fins fa poc, fer satèl·lits era cosa d'agències i de pressupostos milionaris.",
     "El 1999, Cal Poly i Stanford van crear el CubeSat: un cub de 10 centímetres.",
@@ -54,10 +53,10 @@ window.NOTES = {
     "Tapo el sensor de llum: mireu com cau a zero.",
     "Bufo amb una canyeta: la pressió puja.",
     "Això és el que fa un satèl·lit de veritat: mesurar i enviar, però aquí per cable."] },
-  12: { gest: "Assenyala la línia vermella dels 1.100 hPa.", t: [
+  12: { gest: "Assenyala la pujada de pressió quan bufes.", t: [
     "A casa vaig provar el sensor ambiental a la terrassa, al menjador i al lavabo amb la dutxa.",
     "El de llum distingeix 750, 45 i 5 lux.",
-    "Sóc honest amb una dada: els 1.130 hPa bufant superen el límit del sensor, i cal repetir la prova.",
+    "La pressió passa de 1.020 hPa en repòs a 1.130 hPa bufant: el sensor detecta el canvi.",
     "I l'MPU6050 es va cremar en soldar-lo."] },
   13: { gest: "Mou l'slider fins al GEO i torna amb «Missió del TR».", t: [
     "Ara imaginem que el posem en òrbita.",
@@ -82,9 +81,8 @@ window.NOTES = {
     "Energia: panells i bateries. Ràdio: antena per parlar a més de 2.700 km.",
     "Blindatge contra la radiació.",
     "I un material que no s'estovi a 45 graus, com fa el PLA."] },
-  18: { gest: "Llegeix la frase i recorda la votació. No diguis «gràcies» sense obrir preguntes.", t: [
+  18: { gest: "Llegeix la frase final a poc a poc. No diguis «gràcies» sense obrir preguntes.", t: [
     "La resposta és no: amb 50 euros no es pot anar a l'espai.",
     "La hipòtesi es confirma: prototip sí, espai no.",
-    "Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular què li faltaria.",
-    "Al principi, alguns de vosaltres pensàveu que sí. Ara ja sabeu per què no."] },
+    "Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular què li faltaria."] },
 };

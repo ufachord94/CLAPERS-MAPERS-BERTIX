@@ -32,7 +32,6 @@
       <div><b><span data-v="canSat_diametre"></span>×<span data-v="canSat_alcada"></span></b><span>mm, format CanSat</span></div>
       <div><b>3</b><span>sensors i un ordinador de bord</span></div>
     </div>
-    <div class="vote"><span>Qui creu que sí?</span><span class="hand mono" id="vote">— mans</span></div>
   </div>
   <p class="credits">Pau Clapera Ruiz · 2n Batxillerat A · EMT<br>Tutor: Pedro Muñoz</p>
 </section>
@@ -92,14 +91,19 @@
 </section>
 
 <!-- ===================== 05 · FÍSICA · F_g = F_c ===================== -->
-<section class="slide s05" data-n="5" data-phase="02 Física de vol" data-clock="-450" data-time="50" data-source="TR 2.2.2–2.2.3 · m: massa del satèl·lit · M: massa de la Terra · r: distància al centre de la Terra · foto: NASA (iss075e0155884)">
+<section class="slide s05" data-n="5" data-phase="02 Física de vol" data-clock="-450" data-time="50" data-source="TR 2.2.2–2.2.3 · m: massa del satèl·lit · M: massa de la Terra · r: distància al centre de la Terra · massa de l'ISS: NASA (≈ 420 t)">
   <div class="head"><h2 class="headline">La gravetat fa de força centrípeta: la velocitat només depèn de l'altura</h2></div>
   <div class="eqs">
     <div class="eq frag"><span class="eq-lab">Gravetat = centrípeta</span><div class="tex" data-tex="G\,\frac{M\,m}{r^{2}} \;=\; m\,\frac{v^{2}}{r}"></div></div>
     <div class="eq frag"><span class="eq-lab">La massa del satèl·lit s'anul·la</span><div class="tex" data-tex="G\,\frac{M\,\cancel{m}}{r^{\cancel{2}}} \;=\; \cancel{m}\,\frac{v^{2}}{\cancel{r}}"></div></div>
     <div class="eq frag result"><span class="eq-lab">Velocitat orbital</span><div class="tex" data-tex="v=\sqrt{\dfrac{G\,M}{r}}"></div></div>
   </div>
-  <div class="aside frag"><figure><img src="assets/nasa/iss075e0155884.jpg" alt="L'Estació Espacial Internacional en òrbita amb l'horitzó terrestre al fons"><figcaption>L'ISS fa la volta a la Terra a uns <span data-v="ref_iss"></span>&nbsp;km · NASA</figcaption></figure><p>Una llauna i l'ISS, a la mateixa altura, van igual de ràpid.</p></div>
+  <div class="aside frag twin">
+    <canvas id="s05-c" aria-label="La Terra amb el CANSAT-50 i l'ISS a la mateixa òrbita: van a la mateixa velocitat"></canvas>
+    <div class="twin-ctl"><span>Altitud</span><input type="range" id="s05-range" min="200" max="2000" step="1" aria-label="Altitud de l'òrbita, de 200 a 2.000 km"><b id="s05-h">—</b></div>
+    <p class="twin-read">Tots dos a <b id="s05-v">—</b></p>
+    <p class="twin-msg">Una llauna i l'ISS, a la mateixa altura, van igual de ràpid.</p>
+  </div>
 </section>
 
 <!-- ===================== 06 · FÍSICA · Xifra gegant ===================== -->
@@ -113,6 +117,11 @@
     <svg viewBox="0 0 1728 120" preserveAspectRatio="none" id="s06-strip"></svg>
   </div>
   <div class="kepler"><div class="tex" data-tex="\frac{T^{2}}{r^{3}} = \frac{4\pi^{2}}{G\,M} = K"></div><span>Tercera llei de Kepler: K només depèn de la Terra</span></div>
+  <table class="orb-table" aria-live="polite">
+    <thead><tr><th></th><th>Radi r</th><th>Altitud h</th><th>Velocitat v</th><th>Període T</th></tr></thead>
+    <tbody><tr class="live"><td>Bola</td><td id="s06-r"></td><td id="s06-h"></td><td id="s06-v"></td><td id="s06-T"></td></tr>
+    <tr class="ref"><td>Missió TR</td><td id="s06-r0"></td><td id="s06-h0"></td><td id="s06-v0"></td><td id="s06-T0"></td></tr></tbody>
+  </table>
 </section>
 
 <!-- ===================== 07 · INTEGRACIÓ · Subsistemes ===================== -->
@@ -213,7 +222,7 @@
 </section>
 
 <!-- ===================== 12 · TELEMETRIA · Resultats ===================== -->
-<section class="slide s12" data-n="12" data-phase="04 Telemetria" data-clock="-150" data-time="45" data-source="TR 3.5, figures 25, 28 i 29 · límit del BME280: full de dades de Bosch (300–1.100 hPa)">
+<section class="slide s12" data-n="12" data-phase="04 Telemetria" data-clock="-150" data-time="45" data-source="TR 3.5, figures 25, 28 i 29">
   <div class="head"><h2 class="headline">Els sensors ambiental i de llum responen; la IMU es va cremar en soldar-la</h2></div>
   <div class="results">
     <div class="res"><p class="res-t">Temperatura i humitat · BME280</p><svg id="s12-th" viewBox="0 0 520 470"></svg></div>
@@ -275,7 +284,11 @@
     <div class="dv-row"><span>Δv ideal (altura + velocitat)</span><b class="mono"><span data-v="dv_ideal" data-d="1"></span>&nbsp;m/s</b></div>
     <div class="dv-row"><span>+ pèrdues per gravetat i fregament</span><b class="mono"><span data-v="dv_perdues"></span>&nbsp;m/s</b></div>
     <div class="dv-row tot"><span>Δv total</span><b class="mono"><span data-v="dv_total" data-d="1"></span>&nbsp;m/s</b></div>
-    <div class="tex" data-tex="\frac{m_0}{m_f}=e^{\,\Delta v/(I_{sp}\,g_0)}\approx {{ratio_masses}}"></div>
+    <div class="dev">
+      <div class="dev-row"><span>Equació del coet de Tsiolkovski</span><div class="tex" data-tex="\Delta v_{total}=I_{sp}\cdot g_0\cdot \ln\frac{m_0}{m_f}"></div></div>
+      <div class="dev-row"><span>Aïllem la relació de masses</span><div class="tex" data-tex="\frac{m_0}{m_f}=e^{\,\Delta v_{total}/(I_{sp}\cdot g_0)}=e^{\,{{dv_total}}/({{isp}}\cdot {{g0}})}=e^{{{exponent_tsiolkovski|2}}}\approx {{ratio_masses}}"></div></div>
+      <div class="dev-row"><span>Combustible per al prototip</span><div class="tex" data-tex="m_{comb}=m_{sat}\cdot {{propellent_per_kg}}={{massa_vol_kg}}\cdot {{propellent_per_kg}}\approx {{combustible_prototip}}\ \text{kg}"></div></div>
+    </div>
   </div>
   <div class="stack" id="s15-stack" aria-label="Blocs de combustible i un bloc que arriba a l'òrbita"></div>
   <div class="stack-lab"><p>De cada <b class="mono" data-v="blocs_total"></b>&nbsp;kg, <b class="accent mono">1</b> arriba a l'òrbita</p></div>
@@ -315,7 +328,6 @@
   </div>
   <p class="hyp-verdict"><b>Hipòtesi confirmada</b> · prototip sí, espai no</p>
   <blockquote class="message frag">Amb <span data-v="cost_total" data-d="2"></span>&nbsp;€ no s'arriba a l'espai, però sí a un satèl·lit que pensa, mesura i transmet com un de veritat.</blockquote>
-  <p class="vote-result frag" id="vote-result"></p>
 </section>
 
 <!-- =============================== ANNEX (tecla A) =============================== -->
@@ -523,7 +535,6 @@ void loop() {
   <ul class="ax-list">
     <li><b>Només 2 de 3 sensors</b> tenen dades: l'MPU6050 es va cremar.</li>
     <li><b>Proves domèstiques i puntuals</b>, sense repetir: no hi ha mitjanes ni incerteses.</li>
-    <li><b>La pressió de <span data-v="pressio_bufant"></span>&nbsp;hPa</b> supera l'abast del BME280 (<span data-v="bme_max"></span>&nbsp;hPa): cal repetir la prova (#2).</li>
     <li><b>Sense energia ni ràdio pròpies</b>: el prototip depèn del cable USB.</li>
     <li><b>Òrbita circular i Terra sense rotació</b> en la finestra i el Δv; els <span data-v="dv_perdues"></span>&nbsp;m/s de pèrdues són un supòsit.</li>
     <li><b><span data-v="combustible_prototip" data-d="2"></span>&nbsp;kg de combustible</b>: coet d'una sola etapa, ordre de magnitud i cota inferior.</li>
@@ -554,6 +565,7 @@ void loop() {
 <script src="js/telemetry.js"></script>
 <script src="js/orbit.js"></script>
 <script src="js/slides.js"></script>
+<script src="js/interactiu.js"></script>
 <script src="assets/vendor/three/three.min.js"></script>
 <script src="js/space.js"></script>
 </body>

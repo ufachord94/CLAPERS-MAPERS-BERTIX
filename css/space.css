@@ -310,3 +310,40 @@ html[data-mode=print] .slide.is-active .headline .w{animation:none}
 .s01 .can-card{box-shadow:0 30px 70px rgba(0,0,0,.55);border-color:rgba(255,255,255,.12)}
 .s11 .dead,.s12 .imu-dead{border-width:1px}
 .s12 .imu-dead{border-radius:12px;background:rgba(255,122,122,.06)}
+
+/* ===== Nota de veu 16/12: portada sense enquesta, 05 i 06 interactives, 15 amb desenvolupament ===== */
+.s01 .left{top:150px;gap:38px;width:920px}
+.s01 .headline.xl{font-size:118px;line-height:1}
+.s01 .sub{font-size:52px}
+.s01 .kicker{font-size:24px}
+.s01 .specs{margin-top:20px}
+.s01 .specs b{font-size:72px}
+.s01 .specs > div > span{font-size:28px;margin-top:14px}
+
+.s05 .aside.twin{top:280px;width:620px;font-size:28px}
+.s05 .twin canvas{display:block;width:600px;height:470px;margin:0 auto 4px}
+.s05 .twin-ctl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;font-size:22px;color:var(--ink-2);
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:12px 20px}
+.s05 .twin-ctl b{font:600 24px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+.s05 .twin-read{margin:18px 0 14px;font-size:26px;color:var(--ink-2)}
+.s05 .twin-read b{font:600 40px var(--sans);color:var(--accent-text);font-variant-numeric:tabular-nums;margin-left:8px}
+.s05 .twin-msg{border-left:6px solid var(--accent);padding-left:24px;font-size:30px;line-height:1.25}
+.s05 input[type=range],.s05 .twin-ctl input{accent-color:var(--accent);width:100%;height:28px;cursor:pointer}
+
+.s06 .scale-strip{touch-action:none}
+.s06 .kepler{bottom:96px}
+.s06 .orb-table{position:absolute;right:var(--m);bottom:84px;border-collapse:collapse;font-size:23px;font-variant-numeric:tabular-nums;
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;overflow:hidden}
+.s06 .orb-table th{font-weight:400;color:var(--ink-2);font-size:19px;text-align:right;padding:10px 18px 6px}
+.s06 .orb-table td{padding:7px 18px;text-align:right;white-space:nowrap}
+.s06 .orb-table td:first-child,.s06 .orb-table th:first-child{text-align:left}
+.s06 .orb-table tr.live td{color:var(--accent-text);font-weight:600}
+.s06 .orb-table tr.ref td{color:var(--ink-2)}
+
+.s15 .dv{width:840px}
+.s15 .dv-row{padding:11px 0}
+.s15 .dev{margin-top:10px}
+.s15 .dev-row{padding:10px 0 4px;border-bottom:1px solid var(--c-rule)}
+.s15 .dev-row:last-child{border-bottom:0}
+.s15 .dev-row > span{display:block;font-size:20px;color:var(--c-ink-2)}
+.s15 .dv .dev .tex{font-size:30px;margin-top:2px}

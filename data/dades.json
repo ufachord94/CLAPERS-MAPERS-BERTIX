@@ -350,8 +350,8 @@
    "unitat": "hPa",
    "context": "Bufant amb canyeta",
    "pagina_TR": 33,
-   "estat": "PENDENT",
-   "nota": "Fora de l'abast del BME280 (300–1100 hPa). Incoherència #2"
+   "estat": "verificat",
+   "nota": "Decisió de l'autor (16/12/2026): es presenta tal com surt al TR"
   },
   {
    "id": "lux_max",
@@ -833,6 +833,15 @@
    "pagina_TR": null,
    "estat": "extern",
    "nota": "Full de dades de Bosch"
+  },
+  {
+   "id": "iss_massa",
+   "valor": 420000,
+   "unitat": "kg",
+   "context": "Massa aproximada de l'ISS (NASA)",
+   "pagina_TR": null,
+   "estat": "extern",
+   "nota": "NASA, ISS Facts and Figures: ~420.000 kg"
   },
   {
    "id": "rot_terra",

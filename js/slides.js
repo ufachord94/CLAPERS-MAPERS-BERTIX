@@ -44,11 +44,11 @@
     el('rect', { x: 0, y: 0, width: W, height: 120 }, cp); el('circle', { cx: 0, cy: y, r: er }, cc);
     el('image', { 'clip-path': 'url(#s06-disc)', href: (document.getElementById('img-earth') || {}).src || '', x: -er * 1.075, y: y - er * 1.075, width: 2.15 * er, height: 2.15 * er }, el('g', { 'clip-path': 'url(#s06-clip)' }, strip));
     el('text', { x: 14, y: y + 50, fill: '#FFFFFF', 'font-size': 22, 'font-family': 'Sora', 'paint-order': 'stroke', stroke: 'rgba(5,7,13,.8)', 'stroke-width': 5 }, strip, 'Terra');
-    [[rL, ACC, `${fmt(val('altitud'), 1)} km`, 'start'], [rG, INK, `${fmt(val('ref_geo'))} km`, 'end']].forEach(([r, c, t, a]) => {
-      el('circle', { cx: r * k, cy: y, r: 11, fill: c }, strip);
-      el('text', { x: r * k + (a === 'start' ? 18 : -18), y: y - 26, 'text-anchor': a, fill: c === ACC ? ACC_T : INK, 'font-size': 24, 'font-family': 'Sora' }, strip, t);
-    });
-    el('text', { x: W / 2, y: y + 50, 'text-anchor': 'middle', fill: INK2, 'font-size': 22, 'font-family': 'Sora' }, strip, 'Altituds dibuixades a escala, des del centre de la Terra');
+    // Referència fixa de la missió del TR (anell) i GEO; la bola taronja arrossegable la posa js/interactiu.js
+    el('circle', { cx: rL * k, cy: y, r: 11, fill: 'none', stroke: ACC, 'stroke-width': 2, opacity: .7 }, strip);
+    el('circle', { cx: rG * k, cy: y, r: 11, fill: INK }, strip);
+    el('text', { id: 's06-geo-lab', x: rG * k - 18, y: y - 26, 'text-anchor': 'end', fill: INK, 'font-size': 24, 'font-family': 'Sora' }, strip, `GEO · ${fmt(val('ref_geo'))} km`);
+    el('text', { x: W / 2, y: y + 50, 'text-anchor': 'middle', fill: INK2, 'font-size': 22, 'font-family': 'Sora' }, strip, 'A escala des del centre de la Terra · arrossega la bola taronja');
   }
 
   // ================= 09 · Barra de massa del filament =================
@@ -110,15 +110,12 @@
     const lo = 950, hi = 1160, yS = (v) => 420 - (v - lo) / (hi - lo) * 360, x = 250;
     el('line', { x1: x, y1: yS(lo), x2: x, y2: yS(hi), stroke: RULE, 'stroke-width': 2 }, pr);
     [1000, 1050, 1150].forEach(v => el('text', { x: x - 16, y: yS(v) + 7, 'text-anchor': 'end', fill: INK2, 'font-size': 18, 'font-family': 'Sora' }, pr, fmt(v)));
-    const lim = val('bme_max');
-    el('line', { x1: 60, y1: yS(lim), x2: 500, y2: yS(lim), stroke: KO, 'stroke-width': 2, 'stroke-dasharray': '8 6' }, pr);
-    el('text', { x: 500, y: yS(lim) + 28, 'text-anchor': 'end', fill: KO, 'font-size': 19, 'font-family': 'Sora' }, pr, `límit del sensor: ${fmt(lim)} hPa`);
-    const pts = [{ v: val('pressio_repos'), t: 'En repòs' }, { v: val('pressio_bufant'), t: 'Bufant', pend: true }];
+    const pts = [{ v: val('pressio_repos'), t: 'En repòs' }, { v: val('pressio_bufant'), t: 'Bufant' }];
     el('line', { x1: x, y1: yS(pts[0].v), x2: x, y2: yS(pts[1].v), stroke: BAR, 'stroke-width': 3 }, pr);
     pts.forEach(p => {
       el('circle', { cx: x, cy: yS(p.v), r: 12, fill: p.pend ? 'url(#hatch)' : BAR, stroke: p.pend ? PEND : 'none', 'stroke-width': 2 }, pr);
       el('text', { x: x + 26, y: yS(p.v) + 8, fill: p.pend ? PEND : INK, 'font-size': 24, 'font-family': 'Sora', 'font-weight': 500 }, pr, `${fmt(p.v)} hPa`);
-      el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Sora' }, pr, p.t + (p.pend ? ' · PENDENT #2' : ''));
+      el('text', { x: x + 26, y: yS(p.v) + 36, fill: INK2, 'font-size': 20, 'font-family': 'Sora' }, pr, p.t);
     });
   }
   const lx = $('#s12-l');

@@ -5,10 +5,10 @@ Qui parla: Pau Clapera (sol). Generat per `tools/genera_notes.py` des de `js/not
 | Control | Valor |
 |---|---|
 | Ritme de referència | 130 paraules/min |
-| Paraules totals | 816 |
-| Temps parlat estimat | 6.3 min (377 s) |
+| Paraules totals | 792 |
+| Temps parlat estimat | 6.1 min (366 s) |
 | Temps objectiu (suma de pantalles) | 12.9 min (775 s) |
-| Ràtio parlat / objectiu | 49 % (límit 90 %) |
+| Ràtio parlat / objectiu | 47 % (límit 90 %) |
 | 3–5 frases per pantalla | sí |
 | **Resultat** | **OK** |
 
@@ -16,7 +16,7 @@ El 10 % restant és marge per a pauses, la demo en directe (pantalla 11) i la vo
 
 | # | Frases | Paraules | Parlat (s) | Objectiu (s) |
 |---|---|---|---|---|
-| 01 | 4 | 47 | 22 | 40 |
+| 01 | 3 | 39 | 18 | 40 |
 | 02 | 4 | 48 | 22 | 35 |
 | 03 | 4 | 29 | 13 | 25 |
 | 04 | 5 | 61 | 28 | 50 |
@@ -27,23 +27,22 @@ El 10 % restant és marge per a pauses, la demo en directe (pantalla 11) i la vo
 | 09 | 3 | 30 | 14 | 35 |
 | 10 | 4 | 53 | 24 | 45 |
 | 11 | 4 | 44 | 20 | 80 |
-| 12 | 4 | 53 | 24 | 45 |
+| 12 | 4 | 51 | 24 | 45 |
 | 13 | 4 | 44 | 20 | 55 |
 | 14 | 3 | 47 | 22 | 40 |
 | 15 | 4 | 50 | 23 | 40 |
 | 16 | 3 | 31 | 14 | 35 |
 | 17 | 4 | 40 | 18 | 45 |
-| 18 | 4 | 57 | 26 | 35 |
+| 18 | 3 | 43 | 20 | 35 |
 
 ## 01 · Es pot fer un satèl·lit amb menys de 50 €?
 
-*Gest:* Aixeca la llauna. Pregunta a la sala i compta mans amb la tecla +.  
-*Temps objectiu:* 40 s · *parlat:* 47 paraules ≈ 22 s
+*Gest:* Aixeca la llauna i fes una pausa de 2 segons.  
+*Temps objectiu:* 40 s · *parlat:* 39 paraules ≈ 18 s
 
 1. Això és un satèl·lit. O això volia ser.
 2. La meva pregunta de recerca: es pot dissenyar i construir un satèl·lit amb menys de 50 euros?
-3. Abans de començar, aixequeu la mà: qui creu que sí que es pot?
-4. Al final de la presentació, tornarem a aquesta votació.
+3. Aquesta llauna és la meva resposta: al final us diré si ho he aconseguit.
 
 *Transició →* Des de 1999, els CubeSats porten l'espai de les agències a les universitats
 *Pregunta probable:* «Si no ha anat a l'espai, per què dius que la hipòtesi es confirma?» (preguntes-tribunal.md #1)
@@ -177,12 +176,12 @@ El 10 % restant és marge per a pauses, la demo en directe (pantalla 11) i la vo
 
 ## 12 · Els sensors ambiental i de llum responen; la IMU es va cremar en soldar-la
 
-*Gest:* Assenyala la línia vermella dels 1.100 hPa.  
-*Temps objectiu:* 45 s · *parlat:* 53 paraules ≈ 24 s
+*Gest:* Assenyala la pujada de pressió quan bufes.  
+*Temps objectiu:* 45 s · *parlat:* 51 paraules ≈ 24 s
 
 1. A casa vaig provar el sensor ambiental a la terrassa, al menjador i al lavabo amb la dutxa.
 2. El de llum distingeix 750, 45 i 5 lux.
-3. Sóc honest amb una dada: els 1.130 hPa bufant superen el límit del sensor, i cal repetir la prova.
+3. La pressió passa de 1.020 hPa en repòs a 1.130 hPa bufant: el sensor detecta el canvi.
 4. I l'MPU6050 es va cremar en soldar-lo.
 
 *Transició →* A 572,4 km faria 15 voltes al dia a 7,57 km/s
@@ -253,13 +252,12 @@ El 10 % restant és marge per a pauses, la demo en directe (pantalla 11) i la vo
 
 ## 18 · No es pot anar a l'espai amb 50 €, però sí entendre com s'hi va
 
-*Gest:* Llegeix la frase i recorda la votació. No diguis «gràcies» sense obrir preguntes.  
-*Temps objectiu:* 35 s · *parlat:* 57 paraules ≈ 26 s
+*Gest:* Llegeix la frase final a poc a poc. No diguis «gràcies» sense obrir preguntes.  
+*Temps objectiu:* 35 s · *parlat:* 43 paraules ≈ 20 s
 
 1. La resposta és no: amb 50 euros no es pot anar a l'espai.
 2. La hipòtesi es confirma: prototip sí, espai no.
 3. Però sí que es pot construir un satèl·lit que pensa, mesura i transmet com un de veritat, i calcular què li faltaria.
-4. Al principi, alguns de vosaltres pensàveu que sí. Ara ja sabeu per què no.
 
 *Tancament:* torna a la votació de la pantalla 1.
 *Pregunta probable:* «Si no ha anat a l'espai, per què dius que la hipòtesi es confirma?» (preguntes-tribunal.md #1)
