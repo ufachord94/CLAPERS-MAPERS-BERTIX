@@ -4,7 +4,10 @@ Treball de recerca de Pau Clapera Ruiz
 1) CANSAT-50-presentacio.html  ->  doble clic. S'obre al navegador (Chrome, Edge, Firefox o Safari).
    No cal internet ni instal·lar res.
    Avançar: fletxa dreta, espai o clic · Enrere: fletxa esquerra · F: pantalla completa · A: annex
+   Pantalla 5: mou la barra d'altitud · Pantalla 6: arrossega la bola taronja (doble clic la torna al lloc)
 
 2) CANSAT-50.pdf  ->  la mateixa presentació en PDF, una pàgina per pantalla (per imprimir o mirar al mòbil).
 
 3) demo-telemetria-SIMULADA.gif  ->  vídeo curt de la demo de telemetria (dades simulades).
+
+4) CANSAT-50-guio.pdf  ->  el guió complet, pantalla per pantalla.
